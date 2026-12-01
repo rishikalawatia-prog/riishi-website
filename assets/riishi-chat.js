@@ -1,9 +1,25 @@
-/* Riishi's assistant – guided pre-call chat (rule-based, no AI service) */
+/* Riishi's assistant – guided pre-call chat, quick answers, and optional AI answers (Cloudflare Workers AI) */
 (function () {
   'use strict';
 
   var BOOKING_URL = 'https://calendly.com/riishi14-kalawatia/30min';
   var SEND_ENDPOINT = 'https://formspree.io/f/mgakbyyb'; // Formspree endpoint goes here once available
+  var AI_ENDPOINT = 'https://riishi-assistant.riishi14-kalawatia.workers.dev'; // Cloudflare Worker URL (e.g. https://riishi-assistant.<name>.workers.dev). Empty = quick answers only.
+  var AI_LIMIT = 8;     // questions per visit
+
+  var FAQ = [
+    { q: 'What does Riishi do?', kw: 'what do does riishi who about work services help offer', a: 'Riishi turns operations into measurable growth. With 25 years of experience across retail, food services, e-commerce, fulfillment, manufacturing and business services, he works on operations, supply chain, cash flow and business models, through <b>advisory</b>, <b>projects</b> and <b>fractional COO</b> roles.' },
+    { q: 'Which industries?', kw: 'industry industries sector retail food qsr restaurant hotel hospitality ecommerce e-commerce manufacturing grocery cold chain education', a: 'Retail and food services, grocery and cold chain, e-commerce and fulfillment, hospitality purchasing, manufacturing and commercial operations, and business services. Many clients are founders preparing to scale.' },
+    { q: 'Which countries?', kw: 'country countries india jamaica caribbean middle east uae dubai europe usa international abroad remote time zone timezone', a: 'Based in India (IST) with teams in the Caribbean (EST). DBBS Group operates across India and Jamaica. Most work is done remotely, with on-site visits where they add value, for clients in Asia, the Middle East, Europe and the Americas.' },
+    { q: 'How can we work together?', kw: 'engagement engage work together model advise build run fractional coo project retainer health check', a: 'Three ways:<br><b>Advise</b>: an Operations Health Check or strategy session, with findings and a 90-day plan.<br><b>Build</b>: design and launch of a new model or process (fulfillment, distribution, cash flow, SOPs and controls).<br><b>Run</b>: ongoing leadership as a fractional COO, on agreed days each month.' },
+    { q: 'What are the fees?', kw: 'fee fees price pricing cost charge rate how much budget quote payment', a: 'Fees are shared after a short first call, once the scope is clear. They depend on the type of engagement (advise, build or run) and its size.' },
+    { q: 'What happens on the first call?', kw: 'first call meeting book booking calendly 30 minute start begin', a: 'A 30-minute conversation about where your business is today and what is holding it back. From there, the scope is agreed: a health check, a focused project or ongoing support. Choose <b>Prepare for a call</b> in the menu and Riishi will read your answers before you speak.' },
+    { q: 'What is an Operations Health Check?', kw: 'health check checklist review audit diagnose diagnostic', a: 'A structured review of customers and revenue, processes and people, data and finance, and technology readiness. It gives you a clear list of what to fix before you grow. A free 10-question checklist is on the website.' },
+    { q: 'What are the signature frameworks?', kw: 'framework frameworks method methodology approach control loop govern cash before cost', a: '<b>The Operations Control Loop</b>: standards, measures and corrective action for processes and controls.<br><b>Govern, Don’t Operate</b>: asset-light fulfillment, where the brand sets standards and partners run warehouses, couriers and returns.<br><b>Cash Before Cost</b>: business models designed to collect cash before costs are paid.' },
+    { q: 'Is my information confidential?', kw: 'confidential confidentiality nda private privacy data secret client names', a: 'Yes. Client names are kept confidential on the website, and an NDA can be signed before detailed information is shared. Answers in this chat are sent only to Riishi, and only after you agree.' },
+    { q: 'Can Riishi speak at our event?', kw: 'speak speaking speaker keynote talk event workshop panel podcast webinar college conference', a: 'Yes: keynotes, workshops and panels for founders, leadership teams, associations and colleges, in person or online. Topics include scaling operations, Cash Before Cost, asset-light fulfillment and human readiness in the AI era.' },
+    { q: 'DBBS, Aafina or Garage?', kw: 'dbbs aafina garage futureyou skilligen company companies venture ventures ledgerpro ledger accounting erp book', a: '<b>DBBS Group</b>: data processing, accounting, analytics and ERP/CRM services (India and Jamaica), including LedgerPro.<br><b>Aafina Technologies</b>: post-AI business models, FutureYou and Skilligen HDI, and publishing.<br><b>Garage</b>: the white-label commerce platform where Riishi leads fulfillment.' }
+  ];
 
   var TOPICS = [
     { id: 'scale', label: 'Scaling a startup or SME' },
@@ -89,12 +105,13 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function scroll() { log.scrollTop = log.scrollHeight; }
+  function show(m) { log.appendChild(m); if (m.offsetHeight > log.clientHeight - 90) { var prev = m.previousElementSibling; log.scrollTop = (prev || m).offsetTop - 8; } else scroll(); }
 
   function bot(html, delay) {
     return new Promise(function (res) {
       var typing = el('div', 'rc-msg rc-bot rc-typing', '<span></span><span></span><span></span>');
       log.appendChild(typing); scroll();
-      setTimeout(function () { typing.remove(); log.appendChild(el('div', 'rc-msg rc-bot', html)); scroll(); res(); }, delay == null ? 550 : delay);
+      setTimeout(function () { typing.remove(); show(el('div', 'rc-msg rc-bot', html)); res(); }, delay == null ? 550 : delay);
     });
   }
   function me(text) { log.appendChild(el('div', 'rc-msg rc-me', esc(text))); scroll(); }
@@ -135,9 +152,92 @@
   // ---------- Flow ----------
   function start() {
     if (state.started) return; state.started = true;
-    bot('Hello, I’m <b>Riishi’s assistant</b>. I’ll ask a few short questions about your business, so Riishi can prepare before your call.', 300)
-      .then(function () { return bot('<span class="rc-small">I’m an automated assistant, not Riishi himself. He reads this conversation before you speak. It takes about 3 minutes.</span>', 500); })
-      .then(consent);
+    bot('Hello, I’m <b>Riishi’s assistant</b>. I can answer quick questions, or help you prepare for a call with Riishi.', 300)
+      .then(function () { return bot('<span class="rc-small">I’m an automated assistant, not Riishi himself.</span>', 400); })
+      .then(menu);
+  }
+
+  function menu(msg) {
+    var p = msg ? bot(msg) : Promise.resolve();
+    p.then(function () {
+      clearArea();
+      var wrap = el('div', 'rc-chips rc-menu');
+      [['Prepare for a call', function () { me('Prepare for a call'); state.mode = 'brief'; bot('Great. A few short questions about your business, so Riishi can prepare. It takes about 3 minutes.').then(consent); }],
+       ['Quick answers', function () { me('Quick answers'); faqList(); }],
+       ['Ask a question', function () { me('Ask a question'); askFree(true); }]].forEach(function (x) {
+        var b = el('button', 'rc-chip', x[0]); b.type = 'button'; b.onclick = x[1]; wrap.appendChild(b);
+      });
+      area.appendChild(wrap);
+    });
+  }
+
+  function afterAnswer(again) {
+    clearArea();
+    var row = el('div', 'rc-actions rc-after');
+    var a = el('button', 'rc-chip', again === 'faq' ? 'Another question' : 'Ask another'); a.type = 'button';
+    a.onclick = function () { again === 'faq' ? faqList() : askFree(false); };
+    var c = el('button', 'rc-chip rc-chip-go', 'Prepare for a call'); c.type = 'button';
+    c.onclick = function () { me('Prepare for a call'); state.mode = 'brief'; bot('Great. A few short questions about your business, so Riishi can prepare. It takes about 3 minutes.').then(consent); };
+    var m = el('button', 'rc-link', 'Menu'); m.type = 'button'; m.onclick = function () { menu(); };
+    row.appendChild(a); row.appendChild(c); row.appendChild(m);
+    area.appendChild(row);
+  }
+
+  function faqList() {
+    bot('Pick a question:').then(function () {
+      chips(FAQ.map(function (f) { return f.q; }), false, function (v) {
+        var f = FAQ.filter(function (x) { return x.q === v[0]; })[0];
+        me(f.q); (state.questions = state.questions || []).push(f.q);
+        if (window.gtag) gtag('event', 'assistant_faq', { question: f.q });
+        bot(f.a, 650).then(function () { afterAnswer('faq'); });
+      });
+    });
+  }
+
+  var STOP = ' you your with work works what does the and for are can how who which this that have has from about there their will would could should riishi please tell know want need ';
+  function bestFaq(text) {
+    var words = text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2 && STOP.indexOf(' ' + w + ' ') < 0; });
+    var scored = FAQ.map(function (f) {
+      var kws = f.kw.split(' '), sc = 0;
+      words.forEach(function (w) { if (kws.some(function (k) { return k === w || (k.length > 3 && w.length > 3 && (w.indexOf(k) === 0 || k.indexOf(w) === 0)); })) sc++; });
+      return { f: f, sc: sc };
+    }).filter(function (x) { return x.sc > 0; }).sort(function (x, y) { return y.sc - x.sc; });
+    return scored.slice(0, 2).map(function (x) { return x.f; });
+  }
+
+  function fmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+
+  function localAnswer(text, why) {
+    var fs = bestFaq(text), pre = why ? '<span class="rc-small">' + why + '</span><br>' : '';
+    if (fs.length) return bot(pre + fs.map(function (f) { return '<b>' + esc(f.q) + '</b><br>' + f.a; }).join('<br><br>') + '<br><br><span class="rc-small">For anything more specific, choose <b>Prepare for a call</b>.</span>', 650);
+    return bot(pre + 'That’s a good one for Riishi himself. Choose <b>Prepare for a call</b> and he’ll come ready to answer it.', 650);
+  }
+
+  function askFree(first) {
+    var go = function () {
+      clearArea();
+      textInput('Type your question', function (v) {
+        me(v); (state.questions = state.questions || []).push(v);
+        state.asked = (state.asked || 0) + 1;
+        state.qa = state.qa || [];
+        if (window.gtag) gtag('event', 'assistant_question', { ai: AI_ENDPOINT ? 'yes' : 'no' });
+        if (!AI_ENDPOINT) { localAnswer(v).then(function () { afterAnswer('ask'); }); return; }
+        if (state.asked > AI_LIMIT) { localAnswer(v, 'You’ve reached the question limit for this visit.').then(function () { afterAnswer('ask'); }); return; }
+        var typing = el('div', 'rc-msg rc-bot rc-typing', '<span></span><span></span><span></span>'); log.appendChild(typing); scroll();
+        var ctl = window.AbortController ? new AbortController() : null; var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
+        fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: v, history: state.qa.slice(-4) }), signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) {
+            clearTimeout(tm); typing.remove();
+            if (!d || !d.answer) throw new Error('empty');
+            state.qa.push({ q: v, a: d.answer });
+            show(el('div', 'rc-msg rc-bot', fmt(d.answer) + '<span class="rc-ai">AI answer · may contain mistakes</span>'));
+            afterAnswer('ask');
+          })
+          .catch(function () { clearTimeout(tm); typing.remove(); localAnswer(v).then(function () { afterAnswer('ask'); }); });
+      }, false);
+    };
+    if (first) bot(AI_ENDPOINT ? 'Ask me anything about Riishi’s work, experience or how engagements run.' : 'Ask me anything about Riishi’s work. I’ll find the closest answer.').then(go); else go();
   }
 
   function consent() {
@@ -212,6 +312,84 @@
       });
   }
 
+
+  // Private call plan for Riishi (never shown to the visitor): diagnose, show direction, hold back the full solution, close on a scoped proposal.
+  var PLAN = {
+    scale: { goal: 'Agree a paid Operations Health Check that maps what must change before the next growth stage.',
+      ask: ['Walk me through what happened the last time something broke as you grew. Who noticed, and how was it fixed?', 'Which decisions still need the founder every day?', 'Which numbers do you look at weekly, and which ones do you not trust?', 'What has to be true in 12 months for this year to count as a success?'],
+      explore: ['Stage gaps: which roles, processes and controls are missing for the next stage (1-10, 10-100, 100+)', 'Founder dependency: where decisions bottleneck, and what can be delegated with controls', 'Operating rhythm: the 5-7 KPIs and review cadence the business is missing'],
+      hold: ['The full org design and role charts', 'SOP and KPI templates', 'The step-by-step scaling roadmap'],
+      offer: 'Advise: Operations Health Check (2-4 weeks) with findings and a 90-day action plan; option to continue as Run (fractional COO).' },
+    cash: { goal: 'Agree a paid Cash Flow Business Model Review.',
+      ask: ['How many days from paying a supplier to collecting from the customer, roughly?', 'Which customers or channels pay slowest, and why do you keep them?', 'Where is cash stuck today: stock, receivables or advances?', 'If cash was not a constraint, what would you do in the next 6 months?'],
+      explore: ['Cash cycle: collection days + stock days - supplier days, and which lever moves fastest', 'Channel economics: which channels consume cash and which release it', 'Model shift: where a Cash Before Cost model (advance, subscription, direct or affiliate) could fit'],
+      hold: ['The redesigned business model itself', 'Specific credit terms and pricing changes', 'The cash flow model and calculations'],
+      offer: 'Advise: Cash Flow Business Model Review (cash cycle diagnosis + post-AI redesign options); then Build: roll-out of the chosen model.' },
+    fulfil: { goal: 'Agree a paid fulfillment diagnostic or a network design project.',
+      ask: ['Walk me through one order from payment to delivery. Where does it wait?', 'What is your RTO and return rate by channel and by courier?', 'Who owns delivery performance today, and how is it reviewed?', 'What are you paying per order, all in?'],
+      explore: ['Order flow leakage: where delays and RTO are created (address quality, COD, courier allocation, packing)', 'Govern, Don’t Operate: which steps the brand should keep and which partners should run against SLAs', 'KPI and SLA set: on-time delivery, RTO, stock accuracy, cost per order'],
+      hold: ['The full network and partner design', 'Partner and courier recommendations by name', 'SLA documents and the KPI dashboard'],
+      offer: 'Advise: Fulfillment Health Check; then Build: Govern, Don’t Operate network design (blueprint, partners, SLAs, launch plan).' },
+    ops: { goal: 'Agree a paid Operations Health Check or a focused controls project.',
+      ask: ['When did you first notice the problem, and what changed around then?', 'Show me one transaction where it goes wrong. Where does it break?', 'Who approves what today, and where are approvals skipped?', 'How much do you think this is costing per month?'],
+      explore: ['Control points: where standards, checks and approvals are missing', 'Exceptions: what the data shows about where losses or delays concentrate', 'Operations Control Loop: standard, measure, exception, correction'],
+      hold: ['The full SOP and control design', 'Audit scorecards and checklists', 'The root-cause analysis itself'],
+      offer: 'Advise: Operations Health Check focused on the affected area; then Build: SOPs, controls and KPI roll-out.' },
+    postai: { goal: 'Agree a paid business model strategy session or redesign project (Aafina).',
+      ask: ['How does a customer find you today, and what does it cost to win one?', 'Which channel makes the best margin, and which the most volume?', 'Which markets do you want to be in within 2 years?', 'What have you tried with AI or direct/affiliate selling so far?'],
+      explore: ['Current model: how revenue is created, collected and shared across channels', 'Post-AI distribution: where direct, affiliate or network models could widen reach and improve cash', 'Market entry: which markets fit, and the partner model to enter them'],
+      hold: ['The new business model design', 'Commission and partner structures', 'The market entry plan'],
+      offer: 'Advise: strategy session with a model options paper; then Build (through Aafina): model design and launch.' },
+    dbbs: { goal: 'Agree a DBBS service scope (pilot or monthly service).',
+      ask: ['Which reports do you need every month, and how long do they take today?', 'What breaks at month-end or year-end?', 'How many transactions or documents per month, and in how many systems?', 'Who in your team handles this today?'],
+      explore: ['Volume and systems: what can be outsourced or automated', 'Reporting: the 3-5 reports management actually needs', 'Compliance documents: where LedgerPro fits'],
+      hold: ['The full process redesign', 'System configuration details', 'Pricing until scope is confirmed'],
+      offer: 'Build/Run through DBBS: a 1-month pilot, then a monthly service with agreed volumes and reports.' },
+    hr: { goal: 'Agree a FutureYou / Skilligen HDI pilot or partnership discussion.',
+      ask: ['Who are the learners or teams, and what decisions or skills worry you most?', 'What training do they get today, and how is it measured?', 'What would success look like after one term or quarter?', 'Who else needs to approve a pilot?'],
+      explore: ['Readiness gaps: which human readiness areas matter most for this group', 'Programme fit: assessment, licensing or decision governance (HDI)', 'Pilot design: group size, timeline and success measures'],
+      hold: ['The full programme design', 'Licensing terms', 'Assessment content'],
+      offer: 'Pilot with a defined group and success measures; then licensing or partnership terms.' },
+    speak: { goal: 'Confirm the talk, format and terms.',
+      ask: ['Who is in the audience, and what should they do differently after the session?', 'How long is the slot, and is there Q&A?', 'Who else is speaking, and what is the event theme?', 'Is this paid, and is travel covered?'],
+      explore: ['Topic fit: which of the four talks fits the audience best', 'Format: keynote, workshop or panel', 'Follow-on: workshop or advisory for attendees'],
+      hold: ['The full talk content before confirmation'],
+      offer: 'Confirm the talk, then send speaking terms; offer a follow-on workshop.' }
+  };
+
+  function callPlan() {
+    var t = state.topic.id, P = PLAN[t], L = [];
+    var get = function (k) { return (state.answers.filter(function (x) { return x.k === k; })[0] || {}).a || ''; };
+    L.push('CALL PLAN FOR RIISHI (private, not shown to the visitor)');
+    L.push('Goal of the call: ' + P.goal);
+    L.push('');
+    L.push('1. Open (2 min)');
+    L.push('- Thank them, confirm 30 minutes, and play back the brief: "' + state.topic.label + '"' + (get('Since when') ? ', going on: ' + get('Since when') : '') + (get('Impact') ? ', costing: ' + get('Impact') : '') + '.');
+    L.push('');
+    L.push('2. Diagnose (12 min): let them talk');
+    P.ask.forEach(function (x) { L.push('- ' + x); });
+    if (get('Already tried')) L.push('- Ask why "' + get('Already tried') + '" did not solve it.');
+    L.push('');
+    L.push('3. Show direction, not the solution (8 min)');
+    L.push('- Areas to explore with them:');
+    P.explore.forEach(function (x) { L.push('  - ' + x); });
+    L.push('- Share one or two observations from similar engagements (no client names).');
+    L.push('- Hold back for the paid engagement:');
+    P.hold.forEach(function (x) { L.push('  - ' + x); });
+    L.push('');
+    L.push('4. Close (5 min)');
+    L.push('- Recommended engagement: ' + P.offer);
+    L.push('- Next step: "I will send a short proposal with scope, timeline and fees within 48 hours."');
+    L.push('- Ask for the data to review in the proposal stage.');
+    L.push('');
+    L.push('5. Qualification');
+    L.push('- Urgency: ' + (get('Urgency') || 'ask'));
+    L.push('- Decision maker: ' + (get('Decision maker') || 'ask'));
+    L.push('- Budget: ask "Have you set aside a budget for this?"');
+    L.push('- Fees: to be finalised by Riishi after the call.');
+    return L.join('\n');
+  }
+
   function brief() {
     var p = state.profile, r = REFLECT[state.topic.id], L = [];
     L.push('PRE-CALL BRIEF – riishikalawatia.com assistant');
@@ -233,6 +411,7 @@
     r.prep.forEach(function (x) { L.push('- Ask for: ' + x); });
     var urg = (state.answers.filter(function (x) { return x.k === 'Urgency'; })[0] || {}).a;
     if (urg) L.push('- Urgency: ' + urg);
+    if (state.questions && state.questions.length) { L.push(''); L.push('QUESTIONS ASKED IN THE CHAT'); state.questions.forEach(function (x) { L.push('- ' + x); }); }
     L.push('');
     L.push('Consent: ' + p.consent);
     return L.join('\n');
@@ -242,8 +421,19 @@
     var text = brief();
     state.briefText = text;
     if (window.gtag) gtag('event', 'generate_lead', { method: 'pre_call_assistant', topic: state.topic.label });
-    if (SEND_ENDPOINT) {
-      fetch(SEND_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: (function () { var d = new FormData(); d.append('email', state.profile.email); d.append('name', state.profile.name); d.append('_subject', 'Pre-call brief: ' + state.profile.name + ' – ' + state.topic.label); d.append('message', text); return d; })() }).catch(function () {});
+    var send = function (subject, message) {
+      if (!SEND_ENDPOINT) return;
+      var d = new FormData(); d.append('email', state.profile.email); d.append('name', state.profile.name); d.append('_subject', subject); d.append('message', message);
+      fetch(SEND_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: d, keepalive: true }).catch(function () {});
+    };
+    send('Pre-call brief: ' + state.profile.name + ' – ' + state.topic.label, text + '\n\n' + callPlan());
+    if (AI_ENDPOINT) {
+      // Tailored talk track from the AI. Only the topic and answers are sent (no name, email or phone).
+      fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ mode: 'callplan', topic: state.topic.label, problem: REFLECT[state.topic.id].type, framework: REFLECT[state.topic.id].fw, country: state.profile.country, answers: state.answers.map(function (x) { return x.k + ': ' + x.a; }), questions: state.questions || [] }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.answer) send('Call plan (AI): ' + state.profile.name + ' – ' + state.topic.label, 'TAILORED CALL PLAN – suggested by AI, review before the call\n\n' + d.answer + '\n\n---\nBrief summary\n' + text); })
+        .catch(function () {});
     }
     bot('All done. Riishi will read this before your call.').then(function () {
       clearArea();
@@ -254,7 +444,7 @@
       var wa = el('a', 'rc-ghost', 'Continue on WhatsApp');
       wa.href = 'https://wa.me/918951409744?text=' + encodeURIComponent('Hi Riishi, I just completed the pre-call chat on your website (' + state.topic.label + '). ' + state.profile.name);
       wa.target = '_blank'; wa.rel = 'noopener';
-      var see = el('button', 'rc-link', 'See what Riishi receives'); see.type = 'button';
+      var see = el('button', 'rc-link', 'See your summary'); see.type = 'button';
       see.onclick = function () { log.appendChild(el('pre', 'rc-brief', esc(text))); scroll(); see.remove(); };
       row.appendChild(book); row.appendChild(wa); row.appendChild(see);
       area.appendChild(row);

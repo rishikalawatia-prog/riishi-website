@@ -4,7 +4,7 @@
 Usage: python3 render.py spec.json out.png
 
 Spec fields:
-  brand:    "riishi" | "dbbs" | "aafina"
+  brand:    "riishi" | "dbbs" | "aafina" | "futureyou"
   layout:   "steps" | "checklist" | "compare" | "statement"
   kicker:   short label above the title (optional), e.g. "OPERATIONS LESSON"
   title:    headline, max ~60 characters
@@ -43,6 +43,12 @@ BRANDS = {
         header='<img class="mark" src="{m}"><div class="who"><b style="letter-spacing:.14em;font-family:Inter,sans-serif;font-weight:600">AAFINA</b><span style="letter-spacing:.2em">Technologies</span></div>',
         logo=('aafina-mark.svg', 'image/svg+xml'), site='aafinatech.com',
         backdrop='radial-gradient(900px 600px at 95% -10%, rgba(232,121,43,.18), transparent 60%)'),
+    'futureyou': dict(
+        bg='#FAF6F0', panel='#FFFFFF', line='#E7DFD3', text='#1F2A2A', muted='#55615F',
+        accent='#1F6F68', accent_text='#FFFFFF', num_bg='#1F6F68', num_text='#FFFFFF', head_font='Gelasio',
+        header='<img class="mark" style="border-radius:22%;box-shadow:0 6px 18px rgba(0,0,0,.18)" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Gelasio,serif;font-size:36px">Future <span style="display:inline;color:#1F6F68;font-size:36px;letter-spacing:0;text-transform:none;margin:0">You</span></b><span style="color:#55615F;font-size:16px;letter-spacing:.16em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
+        logo=('futureyou.svg', 'image/svg+xml'), site='futureyou.global',
+        backdrop='radial-gradient(900px 600px at 100% -10%, rgba(31,111,104,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(234,88,12,.07), transparent 60%)'),
 }
 
 CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="{c}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{t}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -92,19 +98,19 @@ body{{width:1080px;height:1350px;background:{B['bg']};color:{B['text']};font-fam
 h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.08;font-weight:800;letter-spacing:-.01em}}
 .sub{{font-size:28px;line-height:1.4;color:{B['muted']};margin-top:22px}}
 .list{{margin-top:48px;display:flex;flex-direction:column;gap:22px}}
-.row{{display:flex;gap:26px;align-items:flex-start;padding:24px 28px;border-radius:20px;background:{B['panel']};border:1px solid {B['line']}}}
+.row{{display:flex;gap:26px;align-items:flex-start;padding:24px 28px;border-radius:20px;background:{B['panel']};border:1px solid {B['line']};{'box-shadow:0 2px 10px rgba(31,42,42,.05)' if spec.get('brand')=='futureyou' else ''}}}
 .num{{flex:none;width:58px;height:58px;border-radius:50%;background:{B['num_bg']};color:{B['num_text']};font:800 28px {B['head_font']},Inter,sans-serif;display:flex;align-items:center;justify-content:center}}
 .chk{{flex:none;padding-top:6px}}
 .row h3{{font-family:{B['head_font']},Inter,sans-serif;font-size:31px;font-weight:700;line-height:1.2}}
 .row p{{font-size:24px;line-height:1.45;color:{B['muted']};margin-top:6px}}
-.cmp{{margin-top:56px;display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch}}
+.cmp{{margin:auto 0;padding:40px 0;display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch}}
 .col{{border-radius:22px;padding:34px 30px;border:1px solid {B['line']};background:{B['panel']}}}
 .col.r{{border:2px solid {B['accent']}}}
 .lab{{font:800 26px {B['head_font']},Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;color:{B['muted']}}}
 .col.r .lab{{color:{B['accent']}}}
 .col p{{font-size:25px;line-height:1.4;padding:14px 0;border-top:1px solid {B['line']}}}
 .arrow{{display:flex;align-items:center;justify-content:center;font-size:46px;color:{B['accent']};font-weight:800}}
-.stmt{{margin-top:70px}} .stmt .q{{font:800 160px/0.8 Georgia,serif;color:{B['accent']}}}
+.stmt{{margin:auto 0;padding:30px 0}} .stmt .q{{font:800 160px/0.8 Georgia,serif;color:{B['accent']}}}
 .stmt h2{{font-family:{B['head_font']},Inter,sans-serif;font-size:58px;line-height:1.18;font-weight:800;margin-top:10px}}
 .stmt p{{font-size:30px;line-height:1.45;color:{B['muted']};margin-top:30px}}
 .foot{{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 72px 52px}}

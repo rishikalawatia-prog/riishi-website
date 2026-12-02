@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Render a branded LinkedIn infographic (1080x1350 PNG) from a JSON spec.
+
+Usage: python3 render.py spec.json out.png
+
+Spec fields:
+  brand:    "riishi" | "dbbs" | "aafina"
+  layout:   "steps" | "checklist" | "compare" | "statement"
+  kicker:   short label above the title (optional), e.g. "OPERATIONS LESSON"
+  title:    headline, max ~60 characters
+  subtitle: one line under the title (optional)
+  items:    steps/checklist: list of {"head": "...", "text": "..."} (3-5 items)
+            compare: {"left": {"label": "...", "points": [...]}, "right": {"label": "...", "points": [...]}}
+            statement: list with one {"head": "big statement", "text": "supporting line"}
+  cta:      closing line in the footer (optional), e.g. "Take the free Health Check"
+Everything (logos, fonts) is local, so it works without network access.
+"""
+import base64, html, json, pathlib, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def data_uri(name, mime):
+    return 'data:%s;base64,%s' % (mime, base64.b64encode((HERE / 'logos' / name).read_bytes()).decode())
+
+
+BRANDS = {
+    'riishi': dict(
+        bg='#0B1A3A', panel='rgba(255,255,255,.05)', line='rgba(255,255,255,.12)', text='#FFFFFF', muted='#B9C4DA',
+        accent='#7CD65C', accent_text='#0B1A3A', num_bg='#7CD65C', num_text='#0B1A3A', head_font='Montserrat',
+        header='<img class="mark" src="{m}"><div class="who"><b>Riishi Kalawatia</b><span>Operations &amp; Strategy</span></div>',
+        logo=('riishi-mark-white.svg', 'image/svg+xml'), site='riishikalawatia.com',
+        backdrop='radial-gradient(900px 600px at 90% -10%, rgba(124,214,92,.18), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(124,214,92,.10), transparent 60%)'),
+    'dbbs': dict(
+        bg='#FFFFFF', panel='#F3F7FF', line='#DCE6FB', text='#0E1E4A', muted='#4A5A80',
+        accent='#1D4ED8', accent_text='#FFFFFF', num_bg='linear-gradient(135deg,#6EE7A0,#1D4ED8)', num_text='#FFFFFF', head_font='Montserrat',
+        header='<img class="wordmark" src="{m}"><div class="who light"><span>Data Brilliance Business Solutions</span></div>',
+        logo=('dbbs-white.png', 'image/png'), site='dbbsgroup.com',
+        band='linear-gradient(100deg,#8EE6A0 0%,#3B82F6 55%,#1D4ED8 100%)', backdrop='none'),
+    'aafina': dict(
+        bg='#0B1B33', panel='rgba(255,255,255,.05)', line='rgba(255,255,255,.12)', text='#FFFFFF', muted='#C2CAD8',
+        accent='#E8792B', accent_text='#FFFFFF', num_bg='#E8792B', num_text='#FFFFFF', head_font='Inter',
+        header='<img class="mark" src="{m}"><div class="who"><b style="letter-spacing:.14em">AAFINA</b><span>Technologies &amp; Consulting</span></div>',
+        logo=('aafina-mark.svg', 'image/svg+xml'), site='aafinatech.com',
+        backdrop='radial-gradient(900px 600px at 95% -10%, rgba(232,121,43,.18), transparent 60%)'),
+}
+
+CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="{c}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{t}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def e(s):
+    return html.escape(str(s or ''))
+
+
+def body(spec, B):
+    lay, items = spec.get('layout', 'steps'), spec.get('items', [])
+    if lay == 'steps':
+        return '<div class="list">' + ''.join(
+            '<div class="row"><div class="num">%d</div><div><h3>%s</h3><p>%s</p></div></div>' % (i + 1, e(x.get('head')), e(x.get('text')))
+            for i, x in enumerate(items[:5])) + '</div>'
+    if lay == 'checklist':
+        chk = CHECK.format(c=B['accent'], t=B['accent_text'])
+        return '<div class="list">' + ''.join(
+            '<div class="row"><div class="chk">%s</div><div><h3>%s</h3><p>%s</p></div></div>' % (chk, e(x.get('head')), e(x.get('text')))
+            for x in items[:6]) + '</div>'
+    if lay == 'compare':
+        L, R = items.get('left', {}), items.get('right', {})
+        col = lambda c, cls: '<div class="col %s"><div class="lab">%s</div>%s</div>' % (cls, e(c.get('label')), ''.join('<p>%s</p>' % e(p) for p in c.get('points', [])[:5]))
+        return '<div class="cmp">%s<div class="arrow">&rarr;</div>%s</div>' % (col(L, 'l'), col(R, 'r'))
+    if lay == 'statement':
+        x = items[0] if items else {}
+        return '<div class="stmt"><div class="q">&ldquo;</div><h2>%s</h2><p>%s</p></div>' % (e(x.get('head')), e(x.get('text')))
+    raise SystemExit('unknown layout ' + lay)
+
+
+def build(spec):
+    B = BRANDS[spec.get('brand', 'riishi')]
+    m = data_uri(*B['logo'])
+    head = B['header'].format(m=m)
+    light = spec.get('brand') == 'dbbs'
+    css = f"""
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1350px;background:{B['bg']};color:{B['text']};font-family:Inter,'DejaVu Sans',sans-serif;overflow:hidden}}
+.page{{position:relative;width:1080px;height:1350px;display:flex;flex-direction:column;background:{B['backdrop']}}}
+.top{{display:flex;align-items:center;gap:22px;padding:{'46px 72px' if light else '64px 72px 0'};{('background:' + B['band']) if light else ''}}}
+.mark{{width:84px;height:84px}} .wordmark{{height:58px}}
+.who b{{display:block;font-family:{B['head_font']},Inter,sans-serif;font-size:32px;font-weight:700;color:#fff}}
+.who span{{display:block;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:{'#E8F0FF' if light else B['muted']};margin-top:4px}}
+.who.light span{{color:#fff;letter-spacing:.22em;font-size:17px}}
+.main{{flex:1;padding:{'56px' if light else '64px'} 72px 0;display:flex;flex-direction:column}}
+.kicker{{display:inline-block;align-self:flex-start;font-size:20px;font-weight:700;letter-spacing:.14em;color:{B['accent']};text-transform:uppercase;margin-bottom:22px}}
+h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.08;font-weight:800;letter-spacing:-.01em}}
+.sub{{font-size:28px;line-height:1.4;color:{B['muted']};margin-top:22px}}
+.list{{margin-top:48px;display:flex;flex-direction:column;gap:22px}}
+.row{{display:flex;gap:26px;align-items:flex-start;padding:24px 28px;border-radius:20px;background:{B['panel']};border:1px solid {B['line']}}}
+.num{{flex:none;width:58px;height:58px;border-radius:50%;background:{B['num_bg']};color:{B['num_text']};font:800 28px {B['head_font']},Inter,sans-serif;display:flex;align-items:center;justify-content:center}}
+.chk{{flex:none;padding-top:6px}}
+.row h3{{font-family:{B['head_font']},Inter,sans-serif;font-size:31px;font-weight:700;line-height:1.2}}
+.row p{{font-size:24px;line-height:1.45;color:{B['muted']};margin-top:6px}}
+.cmp{{margin-top:56px;display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch}}
+.col{{border-radius:22px;padding:34px 30px;border:1px solid {B['line']};background:{B['panel']}}}
+.col.r{{border:2px solid {B['accent']}}}
+.lab{{font:800 26px {B['head_font']},Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;color:{B['muted']}}}
+.col.r .lab{{color:{B['accent']}}}
+.col p{{font-size:25px;line-height:1.4;padding:14px 0;border-top:1px solid {B['line']}}}
+.arrow{{display:flex;align-items:center;justify-content:center;font-size:46px;color:{B['accent']};font-weight:800}}
+.stmt{{margin-top:70px}} .stmt .q{{font:800 160px/0.8 Georgia,serif;color:{B['accent']}}}
+.stmt h2{{font-family:{B['head_font']},Inter,sans-serif;font-size:58px;line-height:1.18;font-weight:800;margin-top:10px}}
+.stmt p{{font-size:30px;line-height:1.45;color:{B['muted']};margin-top:30px}}
+.foot{{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 72px 52px}}
+.cta{{font-size:24px;font-weight:700;color:{B['accent_text']};background:{B['accent']};padding:16px 26px;border-radius:999px;max-width:640px}}
+.site{{font-size:24px;font-weight:600;color:{B['muted']};letter-spacing:.02em}}
+"""
+    kicker = '<div class="kicker">%s</div>' % e(spec['kicker']) if spec.get('kicker') else ''
+    sub = '<p class="sub">%s</p>' % e(spec['subtitle']) if spec.get('subtitle') else ''
+    cta = '<div class="cta">%s</div>' % e(spec['cta']) if spec.get('cta') else '<div></div>'
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="page">
+<div class="top">{head}</div>
+<div class="main">{kicker}<h1>{e(spec.get('title'))}</h1>{sub}{body(spec, B)}</div>
+<div class="foot">{cta}<div class="site">{B['site']}</div></div></div></body></html>"""
+
+
+def render(spec, out):
+    from playwright.sync_api import sync_playwright
+    page_html = build(spec)
+    with sync_playwright() as p:
+        kw = {}
+        if pathlib.Path('/usr/bin/google-chrome').exists():
+            kw['executable_path'] = '/usr/bin/google-chrome'
+        b = p.chromium.launch(**kw)
+        pg = b.new_page(viewport={'width': 1080, 'height': 1350})
+        pg.set_content(page_html, wait_until='load')
+        pg.wait_for_timeout(300)
+        # Shrink text if anything overflows the canvas.
+        for _ in range(6):
+            over = pg.evaluate("() => { const m=document.querySelector('.main'), f=document.querySelector('.foot'); return m.scrollHeight > m.clientHeight + 2 || f.getBoundingClientRect().bottom > 1350; }")
+            if not over:
+                break
+            pg.evaluate("() => { document.querySelectorAll('h1,.sub,.row h3,.row p,.col p,.stmt h2,.stmt p').forEach(el => { const s=parseFloat(getComputedStyle(el).fontSize); el.style.fontSize=(s*0.92)+'px'; }); document.querySelectorAll('.list').forEach(l => l.style.gap='14px'); document.querySelectorAll('.row').forEach(r => r.style.padding='18px 24px'); }")
+        pg.screenshot(path=out)
+        b.close()
+
+
+if __name__ == '__main__':
+    spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
+    render(spec, sys.argv[2])
+    print('saved', sys.argv[2])

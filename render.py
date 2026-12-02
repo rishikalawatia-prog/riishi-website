@@ -40,7 +40,7 @@ BRANDS = {
     'aafina': dict(
         bg='#0B1B33', panel='rgba(255,255,255,.05)', line='rgba(255,255,255,.12)', text='#FFFFFF', muted='#C2CAD8',
         accent='#E8792B', accent_text='#FFFFFF', num_bg='#E8792B', num_text='#FFFFFF', head_font='Inter',
-        header='<img class="mark" src="{m}"><div class="who"><b style="letter-spacing:.14em">AAFINA</b><span>Technologies &amp; Consulting</span></div>',
+        header='<img class="mark" src="{m}"><div class="who"><b style="letter-spacing:.14em;font-family:Inter,sans-serif;font-weight:600">AAFINA</b><span style="letter-spacing:.2em">Technologies</span></div>',
         logo=('aafina-mark.svg', 'image/svg+xml'), site='aafinatech.com',
         backdrop='radial-gradient(900px 600px at 95% -10%, rgba(232,121,43,.18), transparent 60%)'),
 }

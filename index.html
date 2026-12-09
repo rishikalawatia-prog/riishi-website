@@ -645,6 +645,30 @@ a.orbit-label:hover{color:#fff}
 .ar-name{font-family:Montserrat,sans-serif;font-size:15px;font-weight:700;color:#fff;line-height:1.25}
 .ar-desc{color:var(--muted);font-size:13px;line-height:1.5}
 .ar-go{font-size:12.5px;font-weight:700;color:#E8792B}
+
+/* Latest on LinkedIn */
+.li-feed{margin-top:40px}
+.li-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.li-head h3{font-size:22px;font-weight:700;color:#0B1A3A;margin:0}
+.li-head a{font-size:14px;font-weight:700;color:#0A66C2;text-decoration:none}
+.li-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.li-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8F2;border-radius:14px;overflow:hidden;text-decoration:none;color:#0B1A3A;transition:transform .2s,box-shadow .2s,border-color .2s}
+.li-card:hover,.li-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(11,26,58,.10);border-color:#0A66C2}
+.li-img{display:block;aspect-ratio:16/11;overflow:hidden;background:#0B1A3A}
+.li-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.li-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.li-by{display:flex;align-items:center;gap:10px}
+.li-av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#0B1A3A}
+.li-av-mark{border-radius:8px}
+.li-av-pad{object-fit:contain;padding:6px;box-sizing:border-box}
+.li-by b{display:block;font-size:14px;line-height:1.2}
+.li-by small{display:block;font-size:12px;color:#5B6B85}
+.li-ic{width:20px;height:20px;margin-left:auto;flex:none}
+.li-t{font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;line-height:1.35}
+.li-x{font-size:14px;line-height:1.55;color:#4A5A75;flex:1}
+.li-go{font-size:13.5px;font-weight:700;color:#0A66C2}
+@media (max-width:1100px){.li-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.li-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1097,6 +1121,47 @@ a.orbit-label:hover{color:#fff}
       <div class="slider i-slider" aria-roledescription="carousel" aria-label="Insights articles">
         <div class="s-track"><a class="card s-slide" href="blog/from-1-to-1000-operations-playbook.html"><span class="ind">Startups & SMEs</span><h3>From 1 to 1,000: An Operations Playbook for Scaling a Startup</h3><p>Every startup breaks at predictable points as it grows. Knowing what changes at each stage lets founders fix things before they break.</p><span class="meta">7 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/bridging-business-and-tech.html"><span class="ind">Startups & SMEs</span><h3>Bridging Business and Tech: Product Requirements Your Developers Can Build</h3><p>Many startups burn months building the wrong features. The gap is rarely technical skill. It is the translation between how the business works and what the tech team is asked to build.</p><span class="meta">6 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/sme-operations-health-check.html"><span class="ind">Startups & SMEs</span><h3>The SME Operations Health Check: 10 Questions to Ask Before You Scale</h3><p>Before you raise money, open a new location or enter a new market, ask these ten questions. The answers show whether your operations are ready to grow.</p><span class="meta">5 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/cold-chain-is-a-promise.html"><span class="ind">Grocery & Cold Chain</span><h3>Cold Chain Is a Promise: What Online Grocery Gets Wrong</h3><p>Customers never see your cold chain. They only see whether the milk is cold and the vegetables are fresh. Here is how to keep that promise at scale.</p><span class="meta">6 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/one-network-many-models.html"><span class="ind">E-commerce & Fulfillment</span><h3>One Network, Many Models: Fulfillment for D2C, B2C and B2B Across Borders</h3><p>Brands now sell direct, through marketplaces and to businesses at the same time. Fulfillment has to serve all three without building three separate operations.</p><span class="meta">6 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/retail-operations-that-scale.html"><span class="ind">Retail</span><h3>Store Operations That Scale: Lessons From the Retail Floor</h3><p>Great retail operations look simple from the outside. Behind every calm store is a set of habits that work on the busiest day of the year, not just an average Tuesday.</p><span class="meta">5 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/qsr-profitability-shift-by-shift.html"><span class="ind">Food Services & QSR</span><h3>QSR Profitability Is Built Shift by Shift</h3><p>In quick-service restaurants, the margin is won or lost in hundreds of small decisions every day. Here is where to look.</p><span class="meta">5 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/purchase-discipline-in-manufacturing.html"><span class="ind">Manufacturing</span><h3>Purchase Discipline in Manufacturing: Where Profit Quietly Leaks</h3><p>In manufacturing, margin is often lost long before production starts, in purchasing, expenditure approvals and dealer settlements.</p><span class="meta">5 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/back-office-as-a-growth-engine.html"><span class="ind">Business Services</span><h3>The Back Office as a Growth Engine for Small and Mid-Sized Businesses</h3><p>For growing companies, data, accounting and ERP work can either slow the business down or give it the clarity to scale. Outsourcing done right makes the difference.</p><span class="meta">5 min read &middot; November 2026</span></a><a class="card s-slide" href="blog/hotel-resort-purchasing-red-flags.html"><span class="ind">Hospitality</span><h3>15 Red Flags in Hotel and Resort Purchasing</h3><p>Most food and beverage cost leaks start long before the kitchen. They start in purchase orders, invoices and store transfers that nobody checks.</p><span class="meta">7 min read &middot; November 2026</span></a></div>
         <div class="s-ctrl"><button type="button" class="s-btn s-prev" aria-label="Previous article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="s-dots" role="group" aria-label="Choose slide"></div><button type="button" class="s-btn s-next" aria-label="Next article"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="li-feed">
+        <div class="li-head"><h3>Latest on LinkedIn</h3><a href="https://www.linkedin.com/in/riishi-kalawatia/" target="_blank" rel="noopener">Follow Riishi on LinkedIn &rarr;</a></div>
+        <div class="li-grid">
+          <a class="li-card" href="https://www.linkedin.com/feed/update/urn:li:share:7535143565472034816" target="_blank" rel="noopener">
+            <span class="li-img"><img src="assets/linkedin/li-riishi-peak-season.jpg" alt="" width="640" height="450" loading="lazy"></span>
+            <span class="li-body">
+              <span class="li-by"><img class="li-av" src="assets/riishi.jpg" alt="" width="40" height="40"><span><b>Riishi Kalawatia</b><small>6 Dec 2026 &middot; LinkedIn</small></span><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+              <span class="li-t">Peak season: count orders delivered, not orders taken</span>
+              <span class="li-x">Cyber Monday set a record. In operations it is the start of the hardest three weeks: every order is now a promise to keep.</span>
+              <span class="li-go">Read on LinkedIn &rarr;</span>
+            </span>
+          </a>
+          <a class="li-card" href="https://www.linkedin.com/feed/update/urn:li:share:7536300243387088896" target="_blank" rel="noopener">
+            <span class="li-img"><img src="assets/linkedin/li-dbbs-ledgerpro.jpg" alt="" width="640" height="450" loading="lazy"></span>
+            <span class="li-body">
+              <span class="li-by"><img class="li-av li-av-mark li-av-pad" src="assets/dbbs-white.png" alt="" width="40" height="40"><span><b>DBBS Group</b><small>9 Dec 2026 &middot; LinkedIn</small></span><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.45 20.45h-3.550v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.640-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.230.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+              <span class="li-t">Audit-ready records, without the paper pile</span>
+              <span class="li-x">How LedgerPro turns scattered invoices into compliance-ready, pre-audited documents within 12 hours or less.</span>
+              <span class="li-go">Read on LinkedIn &rarr;</span>
+            </span>
+          </a>
+          <a class="li-card" href="https://www.linkedin.com/feed/update/urn:li:share:7534535790375165954" target="_blank" rel="noopener">
+            <span class="li-img"><img src="assets/linkedin/li-aafina-ai-price.jpg" alt="" width="640" height="450" loading="lazy"></span>
+            <span class="li-body">
+              <span class="li-by"><svg class="li-av li-av-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0B1B33"/><path d="M8 50 L22 20 L36 50" fill="none" stroke="#fff" stroke-width="6"/><path d="M26 50 L40 20 L54 50" fill="none" stroke="#E8792B" stroke-width="6"/></svg><span><b>Aafina Technologies</b><small>4 Dec 2026 &middot; LinkedIn</small></span><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+              <span class="li-t">The cost of AI is falling. The value of good judgement is not.</span>
+              <span class="li-x">What a possible AI price war means for business models, and where value holds when AI gets cheaper.</span>
+              <span class="li-go">Read on LinkedIn &rarr;</span>
+            </span>
+          </a>
+          <a class="li-card" href="https://www.linkedin.com/feed/update/urn:li:share:7535958962408706048" target="_blank" rel="noopener">
+            <span class="li-img"><img src="assets/linkedin/li-futureyou-persuade.jpg" alt="" width="640" height="450" loading="lazy"></span>
+            <span class="li-body">
+              <span class="li-by"><img class="li-av" src="assets/futureyou-logo.png" alt="" width="40" height="40"><span><b>FutureYou</b><small>8 Dec 2026 &middot; LinkedIn</small></span><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+              <span class="li-t">AI can draft your proposal in seconds. It can&rsquo;t make the room believe in it.</span>
+              <span class="li-x">Three questions to ask before you send your next AI-assisted draft.</span>
+              <span class="li-go">Read on LinkedIn &rarr;</span>
+            </span>
+          </a>
+        </div>
       </div>
       <div class="dl-box">
         <div><b>Free checklist: The SME Operations Health Check</b><span>10 questions to ask before you scale. One page, ready to print.</span></div>

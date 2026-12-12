@@ -669,6 +669,29 @@ a.orbit-label:hover{color:#fff}
 .li-go{font-size:13.5px;font-weight:700;color:#0A66C2}
 @media (max-width:1100px){.li-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.li-grid{grid-template-columns:1fr}}
+
+/* Toolkit teaser (draft) */
+.tkh{background:var(--paper)}
+.tkh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.tkh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tkh-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8F2;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.tkh-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,26,58,.10)}
+.tkh-cov{position:relative;background:var(--navy);color:#fff;padding:16px 18px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tkh-cov:after{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at 100% 0,rgba(124,214,92,.22),transparent 70%)}
+.tkh-cov>*{position:relative}
+.tkh-card.fr .tkh-cov{background:linear-gradient(140deg,#123A2A,#0B1A3A 70%)}
+.tkh-type{align-self:flex-start;font:700 11px/1 Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 8px;border-radius:6px}
+.tkh-cov b{font:800 19px/1.2 Montserrat,sans-serif;margin-top:16px}
+.tkh-body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tkh-body p{margin:0;font-size:14px;color:var(--ink-muted);flex:1}
+.tkh-buy{display:flex;justify-content:space-between;align-items:center}
+.tkh-buy span{font:800 17px Montserrat,sans-serif}
+.tkh-buy em{font-style:normal;font-weight:700;font-size:14px;color:#2F7A17}
+.tkh-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 24px}
+.tkh-foot p{margin:0;color:#C8D3E6}
+.tkh-foot b{color:#fff}
+@media (max-width:900px){.tkh-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.tkh-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -691,6 +714,7 @@ a.orbit-label:hover{color:#fff}
         <li><a href="#ventures">Ventures</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#books">Books</a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
         <li><a href="blog/index.html">Insights</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1168,6 +1192,14 @@ a.orbit-label:hover{color:#fff}
         <a class="btn primary" href="assets/SME-Operations-Health-Check.pdf" target="_blank" rel="noopener">Get the checklist (PDF)</a>
       </div>
       <p style="margin-top:28px"><a class="btn ghost-dark" href="blog/index.html">Read all insights</a></p>
+    </div>
+  </section>
+
+  <section class="section tkh" id="toolkit">
+    <div class="wrap">
+      <div class="tkh-head"><div><p class="eyebrow" style="color:#2F7A17">The Operator&rsquo;s Toolkit</p><h2>Ready-to-use systems from real operating work</h2><p class="lead" style="margin-bottom:0">Excel control systems, SOP packs and checklists for SME owners, operations heads and founders. Start free.</p></div><a class="btn ghost-dark" href="toolkit.html">See all tools</a></div>
+      <div class="tkh-grid"><a class="tkh-card fr" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Free checklist</span><b>Friday Weekly Close Checklist</b></span><span class="tkh-body"><p>A five-step weekly routine so month-end is a review, not a rescue.</p><span class="tkh-buy"><span>Free</span><em>Get it free &rarr;</em></span></span></a><a class="tkh-card fr" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Free checklist</span><b>15 Red Flags in Hotel Purchasing</b></span><span class="tkh-body"><p>The printable version of the article, for owners and purchase heads.</p><span class="tkh-buy"><span>Free</span><em>Get it free &rarr;</em></span></span></a><a class="tkh-card fr" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Free PDF</span><b>SME Operations Health Check</b></span><span class="tkh-body"><p>Ten questions to ask before you scale.</p><span class="tkh-buy"><span>Free</span><em>Get it free &rarr;</em></span></span></a><a class="tkh-card" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Excel system</span><b>Fulfillment Partner Governance Kit</b></span><span class="tkh-body"><p>SLA template, weekly scorecard, exception log and exit-plan checklist.</p><span class="tkh-buy"><span>&#8377;1,499</span><em>View &rarr;</em></span></span></a><a class="tkh-card" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Excel system</span><b>Warehouse &amp; Dark-Store Control Tower</b></span><span class="tkh-body"><p>Inbound, QC, pick-pack, slot TAT and cold-chain logs in one dashboard.</p><span class="tkh-buy"><span>&#8377;2,499</span><em>View &rarr;</em></span></span></a><a class="tkh-card" href="toolkit.html"><span class="tkh-cov"><span class="tkh-type">Excel system</span><b>Purchasing Control &amp; Leakage Detector</b></span><span class="tkh-body"><p>PO tracker, quote comparison and red-flag checks that catch leakage early.</p><span class="tkh-buy"><span>&#8377;1,999</span><em>View &rarr;</em></span></span></a></div>
+      <div class="tkh-foot"><p><b>Need it built around your business?</b> Custom trackers and dashboards on your own process, from &#8377;25,000.</p><a class="btn primary" href="#enquiry" data-topic="Custom dashboard or control system">Discuss a custom build</a></div>
     </div>
   </section>
 

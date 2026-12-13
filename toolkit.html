@@ -118,7 +118,7 @@ body{background:var(--paper)}
 <button class="tk-f" data-f="control" aria-pressed="false">Control systems</button>
 <button class="tk-f" data-f="sop" aria-pressed="false">SOPs &amp; playbooks</button>
 <button class="tk-f" data-f="ai" aria-pressed="false">AI prompts</button>
-<span class="tk-cur">Prices in <button data-c="usd" aria-pressed="true">$ USD</button><button data-c="inr" aria-pressed="false">₹ INR</button></span>
+<span class="tk-cur"><span id="paynote">Card, Apple Pay or Google Pay ·</span> Prices in <button data-c="usd" aria-pressed="true">$ USD</button><button data-c="inr" aria-pressed="false">₹ INR</button></span>
 </div></div>
 
 <div class="wrap">
@@ -141,6 +141,7 @@ body{background:var(--paper)}
 
 <section class="tk-sec" id="licences"><h2>Licences</h2><p class="sub">Choose at checkout. Every tier includes the same files and 12 months of updates.</p>
 <div class="tiers"><div><b>Single business</b>One company at one site, any number of users. Prices above.</div><div><b>Team</b>One company with several sites or entities, up to 25 users. About 2.5 times the single price.</div><div><b>Consultant</b>Use with up to five client businesses, with your own branding. About 4 times the single price.</div></div></section>
+<div class="custom" style="margin-top:18px"><div><h3>Buying for a company?</h3><p>For team or consultant licences, several products, or a tax invoice in your company's name, request an invoice. We send it within one working day; pay by card, UPI or international bank transfer, and receive the files by email.</p></div><a class="btn-buy ghost" href="index.html#enquiry" data-topic="Toolkit company purchase">Request an invoice</a></div>
 <div class="custom"><div><h3>Need it built around your business?</h3><p>A tracker or dashboard designed on your own process and data, delivered with an SOP and a walkthrough for your team. Quoted after a short call.</p></div><a class="btn-buy" href="index.html#enquiry">Discuss a custom build</a></div>
 
 <div class="trust">
@@ -151,7 +152,7 @@ body{background:var(--paper)}
 </div>
 </div>
 </main>
-<footer class="site"><div class="wrap"><span>&copy; 2026 Riishi Kalawatia &middot; Bengaluru, India</span><span><a href="privacy.html">Privacy Policy</a></span></div></footer>
+<footer class="site"><div class="wrap"><span>&copy; 2026 Riishi Kalawatia &middot; Toolkit sold by Aafina Technologies and Consulting Services Pvt Ltd, Bengaluru, India</span><span><a href="privacy.html">Privacy Policy</a></span></div></footer>
 <script>
 (function(){
 var P=[
@@ -176,11 +177,11 @@ function viz(v,s){if(v==='bars'){var h=[40,62,48,80,56,92,70],o='';for(var i=0;i
 return '<div class="c-rows"><i class="h"></i><i></i><i style="width:85%"></i><i style="width:70%"></i></div>';}
 function money(p){if(!p[cur])return 'Free';return cur==='inr'?'₹'+p.inr.toLocaleString('en-IN'):'$'+p.usd;}
 function render(){grid.innerHTML=P.filter(function(p){return flt==='all'||p.cat===flt}).map(function(p){
-var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="#">Get it free</a>':'<a class="btn-buy" href="#">Buy now</a>';
+var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="#">Get it free</a>':(cur==='inr'?'<a class="btn-buy" href="#razorpay-'+p.id+'" title="UPI, cards, net banking">Buy now</a>':'<a class="btn-buy" href="#gumroad-'+p.id+'" title="Cards, Apple Pay, Google Pay">Buy now</a>');
 return '<article class="tkc'+(free?' free':'')+'"><div class="tkimg"><img src="assets/toolkit/'+p.id+'.jpg" alt="'+p.t+' cover" loading="lazy" width="720" height="405"><span class="c-type">'+p.type+'</span></div>'+
 '<div class="tkbody"><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="meta">'+p.fmt+'</span><div class="buy"><span class="price">'+money(p)+'</span>'+btn+'</div></div></article>';}).join('');}
 document.querySelectorAll('.tk-f').forEach(function(b){b.addEventListener('click',function(){flt=b.dataset.f;document.querySelectorAll('.tk-f').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render();});});
-document.querySelectorAll('.tk-cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;document.querySelectorAll('.tk-cur button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.dataset[cur]});render();});});
+document.querySelectorAll('.tk-cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;document.querySelectorAll('.tk-cur button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.dataset[cur]});var pn=document.getElementById('paynote');if(pn)pn.textContent=cur==='inr'?'UPI, cards or net banking · GST invoice ·':'Card, Apple Pay or Google Pay ·';render();});});
 render();
 })();
 </script>

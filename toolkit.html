@@ -156,6 +156,7 @@ body{background:var(--paper)}
 <script>
 (function(){
 var P=[
+{id:'f0',cat:'free',type:'Free playbook',t:'The Operations Control Playbook',d:'Find the leaks in purchasing, stock, fulfilment and cash, set simple controls, and follow a 30-day plan.',fmt:'PDF · 12 pages',inr:0,usd:0},
 {id:'f1',cat:'free',type:'Free PDF',t:'SME Operations Health Check',d:'Ten questions to ask before you scale. One page, ready to print.',fmt:'PDF',inr:0,usd:0},
 {id:'f2',cat:'free',type:'Free checklist',t:'Friday Weekly Close Checklist',d:'A 30-minute Friday routine for bank, receivables and bills, with a 52-week tracker.',fmt:'PDF + Excel',inr:0,usd:0},
 {id:'f3',cat:'free',type:'Free checklist',t:'15 Red Flags in Hotel Purchasing',d:'A monthly check for owners, purchase heads and F&B controllers, with a score.',fmt:'PDF',inr:0,usd:0},
@@ -177,7 +178,7 @@ function viz(v,s){if(v==='bars'){var h=[40,62,48,80,56,92,70],o='';for(var i=0;i
 return '<div class="c-rows"><i class="h"></i><i></i><i style="width:85%"></i><i style="width:70%"></i></div>';}
 function money(p){if(!p[cur])return 'Free';return cur==='inr'?'₹'+p.inr.toLocaleString('en-IN'):'$'+p.usd;}
 function render(){grid.innerHTML=P.filter(function(p){return flt==='all'||p.cat===flt}).map(function(p){
-var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="#">Get it free</a>':'<a class="btn-buy" href="#gumroad-'+(cur==='inr'?'inr-':'')+p.id+'" title="Secure checkout by Gumroad">Buy now</a>';
+var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="playbook.html'+(p.id==='f0'?'':'?item='+p.id)+'">Get it free</a>':'<a class="btn-buy" href="#gumroad-'+(cur==='inr'?'inr-':'')+p.id+'" title="Secure checkout by Gumroad">Buy now</a>';
 return '<article class="tkc'+(free?' free':'')+'"><div class="tkimg"><img src="assets/toolkit/'+p.id+'.jpg" alt="'+p.t+' cover" loading="lazy" width="720" height="405"><span class="c-type">'+p.type+'</span></div>'+
 '<div class="tkbody"><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="meta">'+p.fmt+'</span><div class="buy"><span class="price">'+money(p)+'</span>'+btn+'</div></div></article>';}).join('');}
 document.querySelectorAll('.tk-f').forEach(function(b){b.addEventListener('click',function(){flt=b.dataset.f;document.querySelectorAll('.tk-f').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render();});});

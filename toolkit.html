@@ -89,6 +89,13 @@ body{background:var(--paper)}
 @media (max-width:1100px){.tk-grid{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.tk-grid{grid-template-columns:1fr 1fr}.bundles{grid-template-columns:1fr}.tk-hero h1{font-size:34px}.tk-cur{margin-left:0;width:100%}}
 @media (max-width:520px){.tk-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.tk-bar .wrap{flex-wrap:nowrap;overflow-x:auto}.tk-cur{display:none}}
+.tkimg{position:relative;aspect-ratio:16/9;background:#0B1A3A;overflow:hidden}.tkimg img{width:100%;height:100%;object-fit:cover;display:block}
+.tkimg .c-type{position:absolute;left:10px;bottom:10px;background:rgba(11,26,58,.85);color:#fff}
+.tk-show{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:8px}
+.tk-show img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.tk-show h2{font:700 24px/1.25 Montserrat,sans-serif;margin:0 0 10px}.tk-show ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}.tk-show li{margin-bottom:8px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.tiers div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}.tiers b{display:block;color:var(--ink);font:700 15px Montserrat,sans-serif;margin-bottom:3px}
+@media (max-width:820px){.tk-show,.tiers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -102,7 +109,7 @@ body{background:var(--paper)}
 <span class="tk-tag">The Operator's Toolkit</span>
 <h1>Run operations with the same systems I use with clients</h1>
 <p>Ready-to-use Excel control systems, SOP packs and checklists for SME owners, operations heads and founders. Built from real work in warehousing, retail, food services, purchasing, accounting and fulfillment.</p>
-<ul class="tk-points"><li>Excel + Google Sheets</li><li>How-to guide in every file</li><li>Free updates for 12 months</li><li>Instant download</li></ul>
+<ul class="tk-points"><li>Interactive dashboards</li><li>Power BI and Looker Studio ready</li><li>Any currency</li><li>User guide in every product</li><li>Free updates for 12 months</li></ul>
 </div></section>
 
 <div class="tk-bar"><div class="wrap" role="group" aria-label="Filter tools">
@@ -111,31 +118,35 @@ body{background:var(--paper)}
 <button class="tk-f" data-f="control" aria-pressed="false">Control systems</button>
 <button class="tk-f" data-f="sop" aria-pressed="false">SOPs &amp; playbooks</button>
 <button class="tk-f" data-f="ai" aria-pressed="false">AI prompts</button>
-<span class="tk-cur">Prices in <button data-c="inr" aria-pressed="true">₹ INR</button><button data-c="usd" aria-pressed="false">$ USD</button></span>
+<span class="tk-cur">Prices in <button data-c="usd" aria-pressed="true">$ USD</button><button data-c="inr" aria-pressed="false">₹ INR</button></span>
 </div></div>
 
 <div class="wrap">
-<section class="tk-sec" id="tools"><h2>All tools</h2><p class="sub">Start free, then pick the system for the problem in front of you.</p>
+<section class="tk-sec" id="dashboards"><div class="tk-show"><img src="assets/toolkit/dashboard-sample.jpg" alt="Sample dashboard: KPIs against target, variance chart and customer ranking" loading="lazy">
+<div><span class="tk-tag" style="color:#2F7A17">Inside every Excel system</span><h2>A dashboard you can run your monthly review from</h2><ul><li>Pick a month; every KPI shows actual, target, variance and last month.</li><li>One chart ranks every KPI by how far it is from target, so the biggest problem stands out.</li><li>12-month trends and a ranking by site, vendor, store or customer.</li><li>Follows the international reporting notation (IBCS, ISO 24896). Power BI and Looker Studio build files included.</li></ul></div></div></section>
+<section class="tk-sec" id="tools"><h2>All tools</h2><p class="sub">Start free, then pick the system for the problem in front of you. Prices shown are for a single business.</p>
 <div class="tk-grid" id="grid"></div></section>
 
 <section class="tk-sec" id="bundles"><h2>Bundles</h2><p class="sub">Real savings against buying separately. No fake “was” prices.</p>
 <div class="bundles">
 <div class="bundle"><span class="tk-tag" style="margin:0">Most useful</span><h3>Operations Control Bundle</h3><p>Five control systems for the core of an SME: fulfillment, warehouse, purchasing, weekly close and store P&amp;L.</p>
 <ul><li>Fulfillment Partner Governance Kit</li><li>Warehouse &amp; Dark-Store Control Tower</li><li>Purchasing Control &amp; Leakage Detector</li><li>SME Weekly Close &amp; Cash Control Workbook</li><li>Store P&amp;L Driver Tracker</li></ul>
-<span class="save" data-inr="Save ₹2,496 vs buying separately" data-usd="Save $36 vs buying separately">Save ₹2,496 vs buying separately</span>
-<div class="buy"><span class="price" data-inr="₹6,999" data-usd="$79">₹6,999</span><a class="btn-buy" href="#">Get the bundle</a></div></div>
+<span class="save" data-inr="Save ₹4,996 vs buying separately" data-usd="Save $72 vs buying separately">Save $72 vs buying separately</span>
+<div class="buy"><span class="price" data-inr="₹7,999" data-usd="$129">$129</span><a class="btn-buy" href="#">Get the bundle</a></div></div>
 <div class="bundle"><span class="tk-tag" style="margin:0">Everything</span><h3>Complete Operator's Library</h3><p>Every paid tool in the Toolkit, plus each new tool added in the next 12 months.</p>
-<ul><li>All 6 control systems</li><li>All 3 SOP packs and playbooks</li><li>AI Prompts for Operations Managers</li><li>New tools for 12 months</li></ul>
-<span class="save" data-inr="Save ₹7,791 vs buying separately" data-usd="Save $93 vs buying separately">Save ₹7,791 vs buying separately</span>
-<div class="buy"><span class="price" data-inr="₹9,999" data-usd="$119">₹9,999</span><a class="btn-buy" href="#">Get the library</a></div></div>
+<ul><li>All 6 Excel systems with dashboards</li><li>All 3 SOP packs and playbooks</li><li>AI Prompts for Operations Managers</li><li>New tools for 12 months</li></ul>
+<span class="save" data-inr="Save ₹8,791 vs buying separately" data-usd="Save $142 vs buying separately">Save $142 vs buying separately</span>
+<div class="buy"><span class="price" data-inr="₹12,999" data-usd="$199">$199</span><a class="btn-buy" href="#">Get the library</a></div></div>
 </div></section>
 
-<div class="custom"><div><h3>Need it built around your business?</h3><p>A tracker or dashboard designed on your own process and data, delivered with an SOP and a walkthrough for your team. Quoted after a short call, from ₹25,000.</p></div><a class="btn-buy" href="index.html#enquiry">Discuss a custom build</a></div>
+<section class="tk-sec" id="licences"><h2>Licences</h2><p class="sub">Choose at checkout. Every tier includes the same files and 12 months of updates.</p>
+<div class="tiers"><div><b>Single business</b>One company at one site, any number of users. Prices above.</div><div><b>Team</b>One company with several sites or entities, up to 25 users. About 2.5 times the single price.</div><div><b>Consultant</b>Use with up to five client businesses, with your own branding. About 4 times the single price.</div></div></section>
+<div class="custom"><div><h3>Need it built around your business?</h3><p>A tracker or dashboard designed on your own process and data, delivered with an SOP and a walkthrough for your team. Quoted after a short call.</p></div><a class="btn-buy" href="index.html#enquiry">Discuss a custom build</a></div>
 
 <div class="trust">
 <div><b>Built from real work</b><span>Each tool comes from a problem solved on the ground, not a template library.</span></div>
 <div><b>Works where you work</b><span>Excel, Google Sheets, Word and Google Docs.</span></div>
-<div><b>Clear how-to guide</b><span>A one-page guide and a short video in every product.</span></div>
+<div><b>Clear user guide</b><span>KPI definitions, a review routine and BI build steps in every product.</span></div>
 <div><b>Secure checkout</b><span>Cards and international payments, instant file delivery by email.</span></div>
 </div>
 </div>
@@ -144,29 +155,30 @@ body{background:var(--paper)}
 <script>
 (function(){
 var P=[
-{id:'F1',cat:'free',type:'Free PDF',t:'SME Operations Health Check',d:'Ten questions to ask before you scale. One page, ready to print.',fmt:'PDF',inr:0,usd:0,viz:'rows',live:1},
-{id:'F2',cat:'free',type:'Free checklist',t:'Friday Weekly Close Checklist',d:'A five-step weekly routine for bank, receivables and filing, so month-end is a review, not a rescue.',fmt:'PDF + Sheets',inr:0,usd:0,viz:'rows',live:1},
-{id:'F3',cat:'free',type:'Free checklist',t:'15 Red Flags in Hotel Purchasing',d:'The printable checklist version of the article: spot leakage in hotel and resort buying.',fmt:'PDF',inr:0,usd:0,viz:'rows',live:1},
-{id:'P1',cat:'control',type:'Excel system',t:'Fulfillment Partner Governance Kit',d:'SLA template, weekly scorecard, exception log, penalty tracker and exit-plan checklist. Govern, don’t operate.',fmt:'Excel + Sheets · 5 tools',inr:1499,usd:19,viz:'bars',live:1},
-{id:'P2',cat:'control',type:'Excel system',t:'Warehouse & Dark-Store Control Tower',d:'Inbound, QC, pick-pack, slot TAT and cold-chain logs feeding one daily dashboard.',fmt:'Excel + Sheets · dashboard',inr:2499,usd:29,viz:'bars',live:1},
-{id:'P3',cat:'control',type:'Excel system',t:'Purchasing Control & Leakage Detector',d:'PO tracker, three-quote comparison, price-variance and red-flag checks, vendor ledger.',fmt:'Excel + Sheets',inr:1999,usd:24,viz:'bars',live:1},
-{id:'P4',cat:'control',type:'Excel system',t:'SME Weekly Close & Cash Control Workbook',d:'Bank reconciliation, receivables ageing, payables calendar and an exception register.',fmt:'Excel + Sheets',inr:1499,usd:19,viz:'bars',live:0},
-{id:'P5',cat:'control',type:'Excel system',t:'Store P&L Driver Tracker',d:'Daily sales, food and labour cost, waste and shift checks rolled into a weekly P&L for QSR and retail.',fmt:'Excel + Sheets',inr:1999,usd:24,viz:'bars',live:0},
-{id:'P6',cat:'control',type:'Excel tracker',t:'Dealer Claims & Settlement Tracker',d:'Claim register, approval stages, ageing and settlement reconciliation for distributors.',fmt:'Excel + Sheets',inr:999,usd:12,viz:'bars',live:0},
-{id:'S1',cat:'sop',type:'SOP pack',t:'Back-Office SOP Starter Pack',d:'Twenty editable SOPs: invoice processing, vendor onboarding, returns, petty cash, month-end.',fmt:'Word + Docs · 20 SOPs',inr:2499,usd:29,viz:'rows',live:0},
-{id:'S2',cat:'sop',type:'Workbook',t:'Root-Cause Problem-Solving Workbook',d:'Transaction → control → data → exceptions → root cause → make it stick, with DMAIC worksheets.',fmt:'PDF + Sheets',inr:999,usd:12,viz:'rows',live:0},
-{id:'S3',cat:'sop',type:'Playbook',t:'Startup Operations Playbook: 1 to 1,000',d:'Hiring waves, operating calendar, KPI tree, SOP roadmap and a tech-requirement template.',fmt:'PDF + Sheets',inr:2999,usd:35,viz:'rows',live:0},
-{id:'A1',cat:'ai',type:'Prompt pack',t:'AI Prompts for Operations Managers',d:'100 tested prompts for SOP drafting, exception analysis, vendor emails and KPI reviews.',fmt:'PDF + Notion',inr:799,usd:9,viz:'rows',live:0}
+{id:'f1',cat:'free',type:'Free PDF',t:'SME Operations Health Check',d:'Ten questions to ask before you scale. One page, ready to print.',fmt:'PDF',inr:0,usd:0},
+{id:'f2',cat:'free',type:'Free checklist',t:'Friday Weekly Close Checklist',d:'A 30-minute Friday routine for bank, receivables and bills, with a 52-week tracker.',fmt:'PDF + Excel',inr:0,usd:0},
+{id:'f3',cat:'free',type:'Free checklist',t:'15 Red Flags in Hotel Purchasing',d:'A monthly check for owners, purchase heads and F&B controllers, with a score.',fmt:'PDF',inr:0,usd:0},
+{id:'f4',cat:'free',type:'Free Excel',t:'Fulfillment Partner Scorecard',d:'Four weekly KPIs for your 3PL, green and red against target.',fmt:'Excel',inr:0,usd:0},
+{id:'p1',cat:'control',type:'Excel + BI dashboard',t:'Fulfillment Partner Governance Kit',d:'Weekly KPIs and service credits by site, exception log, SLA checklist, exit plan and a monthly dashboard.',fmt:'Excel · User guide · Power BI pack',inr:2499,usd:39},
+{id:'p2',cat:'control',type:'Excel + BI dashboard',t:'Warehouse & Dark-Store Control Tower',d:'Eight daily KPIs by site, cold-chain log and cycle counts, with a site-ranking dashboard.',fmt:'Excel · User guide · Power BI pack',inr:3499,usd:49},
+{id:'p3',cat:'control',type:'Excel + BI dashboard',t:'Purchasing Control & Leakage Detector',d:'Nine automatic checks on every order line and the money paid above agreed rates.',fmt:'Excel · User guide · Power BI pack',inr:2499,usd:39},
+{id:'p4',cat:'control',type:'Excel + BI dashboard',t:'SME Weekly Close & Cash Control',d:'Friday bank reconciliation, receivables ageing, 13-week cash forecast and a DSO dashboard.',fmt:'Excel · User guide · Power BI pack',inr:1999,usd:35},
+{id:'p5',cat:'control',type:'Excel + BI dashboard',t:'Store P&L Driver Tracker',d:'Daily sales, waste and labour by store, rolled into a monthly P&L with a store ranking.',fmt:'Excel · User guide · Power BI pack',inr:2499,usd:39},
+{id:'p6',cat:'control',type:'Excel + BI dashboard',t:'Dealer Claims & Settlement Tracker',d:'Every dealer claim with status and a clock; approval and settlement speed against target.',fmt:'Excel · User guide · Power BI pack',inr:1499,usd:25},
+{id:'s1',cat:'sop',type:'Word + PDF',t:'Back-Office SOP Starter Pack',d:'Twenty editable one-page SOPs with controls, failure points and a quarterly audit test.',fmt:'Word · PDF',inr:2499,usd:39},
+{id:'s2',cat:'sop',type:'Guide + Excel',t:'Root-Cause Problem-Solving Workbook',d:'Six steps from the transaction to a fix that holds, with Pareto, five whys and a worked example.',fmt:'PDF · Excel',inr:999,usd:19},
+{id:'s3',cat:'sop',type:'Playbook + Excel',t:'Startup Operations Playbook',d:'Four stages from the first employee to 1,000, unit economics, KPI tree and templates.',fmt:'PDF · Excel',inr:2999,usd:45},
+{id:'a1',cat:'ai',type:'PDF',t:'AI Prompts for Operations Managers',d:'100 prompts for SOPs, root cause, KPIs, purchasing, stock, fulfillment and cash.',fmt:'PDF',inr:799,usd:12}
 ];
-var cur='inr',flt='all',grid=document.getElementById('grid');
+var cur='usd',flt='all',grid=document.getElementById('grid');
 var mark='<svg class="c-mark" viewBox="0 0 96 96" aria-hidden="true"><path d="M14 76 L36 50 L56 62 L82 22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="22" r="12" fill="#7CD65C"/></svg>';
 function viz(v,s){if(v==='bars'){var h=[40,62,48,80,56,92,70],o='';for(var i=0;i<7;i++)o+='<i'+(i===5?' class="h"':'')+' style="height:'+((h[i]+s*7)%60+35)+'%"></i>';return '<div class="c-viz">'+o+'</div>';}
 return '<div class="c-rows"><i class="h"></i><i></i><i style="width:85%"></i><i style="width:70%"></i></div>';}
 function money(p){if(!p[cur])return 'Free';return cur==='inr'?'₹'+p.inr.toLocaleString('en-IN'):'$'+p.usd;}
-function render(){grid.innerHTML=P.filter(function(p){return flt==='all'||p.cat===flt}).map(function(p,i){
-var free=!p.inr,btn=!p.live?'<a class="btn-buy" href="#" aria-disabled="true">Coming soon</a>':free?'<a class="btn-buy ghost" href="#">Get it free</a>':'<a class="btn-buy" href="#">Buy now</a>';
-return '<article class="tkc'+(free?' free':'')+(p.live?'':' soon')+'"><div class="tkcov"><div class="c-top"><span class="c-type">'+p.type+'</span>'+mark+'</div>'+viz(p.viz,i)+'<p class="c-title">'+p.t+'</p></div>'+
-'<div class="tkbody"><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="meta">'+p.fmt+(p.live?' · <b>Available</b>':'')+'</span><div class="buy"><span class="price">'+money(p)+'</span>'+btn+'</div></div></article>';}).join('');}
+function render(){grid.innerHTML=P.filter(function(p){return flt==='all'||p.cat===flt}).map(function(p){
+var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="#">Get it free</a>':'<a class="btn-buy" href="#">Buy now</a>';
+return '<article class="tkc'+(free?' free':'')+'"><div class="tkimg"><img src="assets/toolkit/'+p.id+'.jpg" alt="'+p.t+' cover" loading="lazy" width="720" height="405"><span class="c-type">'+p.type+'</span></div>'+
+'<div class="tkbody"><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="meta">'+p.fmt+'</span><div class="buy"><span class="price">'+money(p)+'</span>'+btn+'</div></div></article>';}).join('');}
 document.querySelectorAll('.tk-f').forEach(function(b){b.addEventListener('click',function(){flt=b.dataset.f;document.querySelectorAll('.tk-f').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render();});});
 document.querySelectorAll('.tk-cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;document.querySelectorAll('.tk-cur button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.dataset[cur]});render();});});
 render();

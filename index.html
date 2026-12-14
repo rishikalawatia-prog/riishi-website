@@ -436,7 +436,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 a.orbit-label{text-decoration:none;color:#DCE4F2;line-height:1.35}
 a.orbit-label small{display:block;font-size:11px;letter-spacing:.6px;text-transform:none;color:var(--accent);font-weight:600}
 a.orbit-label:hover{color:#fff}
-.hv-badge{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:#10234C;border:1px solid rgba(124,214,92,.5);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:7px 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hv-badge{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:#10234C;border:1px solid rgba(124,214,92,.5);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:7px 14px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.orbit-hit{position:absolute;width:13.5%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;z-index:3;transition:box-shadow .2s}
+.orbit-hit:hover,.orbit-hit:focus-visible{box-shadow:0 0 0 3px rgba(124,214,92,.55);outline:none}
+.venture{scroll-margin-top:96px}
 .hv-badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(124,214,92,.7);animation:hvdot 2s infinite}
 @keyframes hvdot{0%{box-shadow:0 0 0 0 rgba(124,214,92,.7)}70%{box-shadow:0 0 0 8px rgba(124,214,92,0)}100%{box-shadow:0 0 0 0 rgba(124,214,92,0)}}
 @media (max-width:480px){.orbit-label{font-size:10px;letter-spacing:.6px}a.orbit-label small{font-size:10px}.hv-badge{font-size:11.5px;padding:6px 12px}}
@@ -752,7 +755,7 @@ a.orbit-label:hover{color:#fff}
           <g stroke="rgba(124,214,92,.45)" stroke-width="1.5">
             <line x1="220" y1="220" x2="220" y2="30"/><line x1="220" y1="220" x2="55" y2="315"/><line x1="220" y1="220" x2="385" y2="315"/>
           </g>
-          <g fill="#7CD65C"><circle cx="356" cy="110" r="4"/><circle cx="70" cy="140" r="3"/><circle cx="330" cy="380" r="3"/><circle cx="96" cy="372" r="4"/><circle cx="410" cy="220" r="3"/></g>
+          <g fill="#7CD65C"><circle cx="356" cy="110" r="4"/><circle cx="70" cy="140" r="3"/><circle cx="112" cy="96" r="3"/><circle cx="26" cy="236" r="4"/><circle cx="410" cy="220" r="3"/></g>
           <!-- orbit badges -->
           <g>
             <circle class="hv-pulse" cx="220" cy="30" r="28" fill="none" stroke="#7CD65C" stroke-width="2"/><circle cx="220" cy="30" r="28" fill="#10234C" stroke="#7CD65C" stroke-width="2"/>
@@ -768,9 +771,12 @@ a.orbit-label:hover{color:#fff}
           </g>
         </svg>
         <div class="portrait"><img src="assets/riishi.jpg" alt="Riishi Kalawatia" width="640" height="640"></div>
-        <a class="orbit-label" href="#ventures" style="left:50%;top:14%;transform:translateX(-50%);text-align:center">Data &amp; Operations<small>DBBS Group</small></a>
-        <a class="orbit-label" href="#ventures" style="left:0;top:80%">Human Readiness<small>Aafina &middot; FutureYou</small></a>
-        <a class="orbit-label" href="#ventures" style="right:0;top:80%;text-align:right">Global Fulfillment<small>Garage</small></a>
+        <a class="orbit-label" href="#v-dbbs" style="left:50%;top:14%;transform:translateX(-50%);text-align:center">Data &amp; Operations<small>DBBS Group</small></a>
+        <a class="orbit-label" href="#v-aafina" style="left:0;top:80%">Human Readiness<small>Aafina &middot; FutureYou</small></a>
+        <a class="orbit-label" href="#v-garage" style="right:0;top:80%;text-align:right">Global Fulfillment<small>Garage</small></a>
+        <a class="orbit-hit" href="#v-dbbs" style="left:50%;top:6.8%" aria-label="Data and Operations: DBBS Group"></a>
+        <a class="orbit-hit" href="#v-aafina" style="left:12.5%;top:71.6%" aria-label="Human Readiness: Aafina and FutureYou"></a>
+        <a class="orbit-hit" href="#v-garage" style="left:87.5%;top:71.6%" aria-label="Global Fulfillment: Garage"></a>
         <span class="hv-badge"><i></i>Open to global engagements</span>
       </div>
     </div>
@@ -1005,7 +1011,7 @@ a.orbit-label:hover{color:#fff}
       <h2>Ventures led today</h2>
       <p class="lead">Three organisations, one focus: building operations that scale.</p>
       <div class="v-grid">
-        <article class="venture">
+        <article class="venture" id="v-dbbs">
           <div class="logos"><img src="assets/dbbs-white.png" alt="DBBS Group" style="height:52px;width:auto" width="621" height="160"></div>
           <p class="role">Founder &amp; CEO</p>
           <h3>DBBS Group</h3>
@@ -1018,7 +1024,7 @@ a.orbit-label:hover{color:#fff}
           </div>
           <div class="links"><a class="chip" href="https://dbbsgroup.com" target="_blank" rel="noopener">dbbsgroup.com</a></div>
         </article>
-        <article class="venture">
+        <article class="venture" id="v-aafina">
           <div class="logos">
             <img src="assets/futureyou-logo.png" alt="FutureYou" style="height:64px;width:auto" width="145" height="160">
             <img src="assets/skilligen-hdi-logo.png" alt="Skilligen HDI" style="height:60px;width:auto" width="204" height="160">
@@ -1035,7 +1041,7 @@ a.orbit-label:hover{color:#fff}
           
           
         </article>
-        <article class="venture">
+        <article class="venture" id="v-garage">
           <div class="logos"><img src="assets/garage-logo.png" alt="Garage" style="height:48px;width:auto" width="504" height="135"></div>
           <p class="role">Global Head of Fulfillment</p>
           <h3>Garage</h3>

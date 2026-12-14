@@ -118,7 +118,7 @@ body{background:var(--paper)}
 <button class="tk-f" data-f="control" aria-pressed="false">Control systems</button>
 <button class="tk-f" data-f="sop" aria-pressed="false">SOPs &amp; playbooks</button>
 <button class="tk-f" data-f="ai" aria-pressed="false">AI prompts</button>
-<span class="tk-cur"><span id="paynote">Card, Apple Pay or Google Pay ·</span> Prices in <button data-c="usd" aria-pressed="true">$ USD</button><button data-c="inr" aria-pressed="false">₹ INR</button></span>
+<span class="tk-cur"><span id="paynote">International cards · Razorpay · charged in USD ·</span> Prices in <button data-c="usd" aria-pressed="true">$ USD</button><button data-c="inr" aria-pressed="false">₹ INR</button></span>
 </div></div>
 
 <div class="wrap">
@@ -132,11 +132,11 @@ body{background:var(--paper)}
 <div class="bundle"><span class="tk-tag" style="margin:0">Most useful</span><h3>Operations Control Bundle</h3><p>Five control systems for the core of an SME: fulfillment, warehouse, purchasing, weekly close and store P&amp;L.</p>
 <ul><li>Fulfillment Partner Governance Kit</li><li>Warehouse &amp; Dark-Store Control Tower</li><li>Purchasing Control &amp; Leakage Detector</li><li>SME Weekly Close &amp; Cash Control Workbook</li><li>Store P&amp;L Driver Tracker</li></ul>
 <span class="save" data-inr="Save ₹3,996 vs buying separately" data-usd="Save $72 vs buying separately">Save $72 vs buying separately</span>
-<div class="buy"><span class="price" data-inr="₹6,999" data-usd="$129">$129</span><a class="btn-buy" href="#">Get the bundle</a></div></div>
+<div class="buy"><span class="price" data-inr="₹6,999" data-usd="$129">$129</span><a class="btn-buy" href="#" data-buy="b1">Get the bundle</a></div></div>
 <div class="bundle"><span class="tk-tag" style="margin:0">Everything</span><h3>Complete Operator's Library</h3><p>Every paid tool in the Toolkit, plus each new tool added in the next 12 months.</p>
 <ul><li>All 9 Excel systems with dashboards</li><li>All 3 SOP packs and playbooks</li><li>AI Prompts for Operations Managers</li><li>New tools for 12 months</li></ul>
 <span class="save" data-inr="Save ₹15,788 vs buying separately" data-usd="Save $255 vs buying separately">Save $255 vs buying separately</span>
-<div class="buy"><span class="price" data-inr="₹9,999" data-usd="$199">$199</span><a class="btn-buy" href="#">Get the library</a></div></div>
+<div class="buy"><span class="price" data-inr="₹9,999" data-usd="$199">$199</span><a class="btn-buy" href="#" data-buy="b2">Get the library</a></div></div>
 </div></section>
 
 <section class="tk-sec" id="licences"><h2>Licences</h2><p class="sub">Choose at checkout. Every tier includes the same files and 12 months of updates.</p>
@@ -177,17 +177,21 @@ var P=[
 {id:'a1',cat:'ai',type:'PDF',t:'AI Prompts for Operations Managers',d:'100 prompts for SOPs, root cause, KPIs, purchasing, stock, fulfillment and cash.',fmt:'PDF',inr:799,usd:12}
 ];
 var cur='usd',flt='all',grid=document.getElementById('grid');
+/* Razorpay Payment Page links: paste each rzp.io link between the quotes */
+var RZP={p1:{inr:'',usd:''},p2:{inr:'',usd:''},p3:{inr:'',usd:''},p4:{inr:'',usd:''},p5:{inr:'',usd:''},p6:{inr:'',usd:''},p7:{inr:'',usd:''},p8:{inr:'',usd:''},p9:{inr:'',usd:''},s1:{inr:'',usd:''},s2:{inr:'',usd:''},s3:{inr:'',usd:''},a1:{inr:'',usd:''},b1:{inr:'',usd:''},b2:{inr:'',usd:''}};
+function pay(id){var r=RZP[id];return (r&&r[cur])?r[cur]:'#razorpay-'+cur+'-'+id;}
+function bundles(){document.querySelectorAll('[data-buy]').forEach(function(a){a.href=pay(a.dataset.buy);});}
 var mark='<svg class="c-mark" viewBox="0 0 96 96" aria-hidden="true"><path d="M14 76 L36 50 L56 62 L82 22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="22" r="12" fill="#7CD65C"/></svg>';
 function viz(v,s){if(v==='bars'){var h=[40,62,48,80,56,92,70],o='';for(var i=0;i<7;i++)o+='<i'+(i===5?' class="h"':'')+' style="height:'+((h[i]+s*7)%60+35)+'%"></i>';return '<div class="c-viz">'+o+'</div>';}
 return '<div class="c-rows"><i class="h"></i><i></i><i style="width:85%"></i><i style="width:70%"></i></div>';}
 function money(p){if(!p[cur])return 'Free';return cur==='inr'?'₹'+p.inr.toLocaleString('en-IN'):'$'+p.usd;}
 function render(){grid.innerHTML=P.filter(function(p){return flt==='all'||p.cat===flt}).map(function(p){
-var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="playbook.html'+(p.id==='f0'?'':'?item='+p.id)+'">Get it free</a>':'<a class="btn-buy" href="#gumroad-'+(cur==='inr'?'inr-':'')+p.id+'" title="Secure checkout by Gumroad">Buy now</a>';
+var free=!p.inr,btn=free?'<a class="btn-buy ghost" href="playbook.html'+(p.id==='f0'?'':'?item='+p.id)+'">Get it free</a>':'<a class="btn-buy" href="'+pay(p.id)+'" title="Secure checkout by Razorpay">Buy now</a>';
 return '<article class="tkc'+(free?' free':'')+'"><div class="tkimg"><img src="assets/toolkit/'+p.id+'.jpg" alt="'+p.t+' cover" loading="lazy" width="720" height="405"><span class="c-type">'+p.type+'</span></div>'+
 '<div class="tkbody"><h3>'+p.t+'</h3><p>'+p.d+'</p><span class="meta">'+p.fmt+'</span><div class="buy"><span class="price">'+money(p)+'</span>'+btn+'</div></div></article>';}).join('');}
 document.querySelectorAll('.tk-f').forEach(function(b){b.addEventListener('click',function(){flt=b.dataset.f;document.querySelectorAll('.tk-f').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render();});});
-document.querySelectorAll('.tk-cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;document.querySelectorAll('.tk-cur button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.dataset[cur]});var pn=document.getElementById('paynote');if(pn)pn.textContent=cur==='inr'?'Card checkout by Gumroad · charged in INR ·':'Card, Apple Pay or Google Pay ·';render();});});
-render();
+document.querySelectorAll('.tk-cur button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;document.querySelectorAll('.tk-cur button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('[data-inr]').forEach(function(el){el.textContent=el.dataset[cur]});var pn=document.getElementById('paynote');if(pn)pn.textContent=cur==='inr'?'UPI, cards, net banking or wallets · Razorpay ·':'International cards · Razorpay · charged in USD ·';render();bundles();});});
+render();bundles();
 })();
 </script>
 </body>

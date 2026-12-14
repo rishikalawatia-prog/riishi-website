@@ -1270,7 +1270,7 @@ a.orbit-label:hover{color:#fff}
           <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="full"><label for="f-topic">Area of enquiry</label>
-            <select id="f-topic" name="topic"><option>Startup / SME scaling &amp; health check</option><option>Post-AI business model consulting (Aafina)</option><option>Operations consulting</option><option>E-commerce &amp; fulfillment</option><option>Cash flow business model review</option><option>DBBS / Databrilliance services</option><option>FutureYou &amp; Skilligen HDI</option><option>Speaking or partnership</option><option>Other</option></select></div>
+            <select id="f-topic" name="topic"><option>Startup / SME scaling &amp; health check</option><option>Post-AI business model consulting (Aafina)</option><option>Operations consulting</option><option>E-commerce &amp; fulfillment</option><option>Cash flow business model review</option><option>DBBS / Databrilliance services</option><option>FutureYou &amp; Skilligen HDI</option><option>Speaking or partnership</option><option>Operator's Toolkit purchase</option><option>Other</option></select></div>
           <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
           <div class="full actions">
             <input type="text" name="_gotcha" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -1464,6 +1464,7 @@ initSliders();
 })();
 </script>
 <script>document.querySelectorAll('.cf-toggle button').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode;t.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');document.querySelector('.cf-board').setAttribute('data-era',b.dataset.era)})});</script>
+<script>(function(){var q=new URLSearchParams(location.search),bq=q.get('buy');if(!bq)return;var s=document.getElementById('f-topic'),m=document.getElementById('f-msg');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text==="Operator's Toolkit purchase"){s.selectedIndex=i;break;}}}if(m&&!m.value){m.value=bq==='company'?'We would like to buy for our company (team or consultant licence, or a GST invoice). Products: ':'I would like to buy: '+bq+(q.get('cur')?' (pay in '+q.get('cur')+')':'')+'. Please send me the payment link.';}})();</script>
 <script>document.querySelectorAll('a[data-topic]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-topic');if(!s)return;for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.getAttribute('data-topic')){s.selectedIndex=i;break;}}});});</script>
 <script src="assets/riishi-chat.js?v=5" defer></script>
 </body>

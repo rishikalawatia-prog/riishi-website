@@ -58,11 +58,11 @@ BRANDS = {
         backdrop='radial-gradient(900px 600px at 95% -10%, rgba(232,121,43,.18), transparent 60%)'),
     'futureyou': dict(  # FutureYou Brand Kit v1.0: teal leads, clay used sparingly, warm cream
         bg='#FAF6F0', panel='#FFFDF9', line='#E8DDCC', text='#1F2A2A', muted='#4A5552',
-        accent='#1F6F68', accent_text='#FAF6F0', num_bg='#B4532A', num_text='#FAF6F0', head_font='Fraunces',
-        head_weight=600, accent2='#B4532A', fonts=True,
-        header='<img class="mark" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;letter-spacing:-.03em">Future<span style="display:inline;color:#1F6F68;font-size:40px;letter-spacing:-.03em;text-transform:none;margin:0">You</span></b><span style="color:#1F6F68;font-size:15px;font-weight:800;letter-spacing:.14em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
+        accent='#2575FD', accent_text='#FFFFFF', num_bg='#2575FD', num_text='#FFFFFF', head_font='Fraunces',
+        head_weight=600, accent2='#FC5A3B', fonts=True, fy_colours=True,
+        header='<img class="mark" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;letter-spacing:-.03em">Future<span class="fyg" style="display:inline;font-size:40px;letter-spacing:-.03em;text-transform:none;margin:0">You</span></b><span style="color:#2575FD;font-size:15px;font-weight:800;letter-spacing:.14em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
         logo=('futureyou-mark.png', 'image/png'), site='futureyou.global',
-        backdrop='radial-gradient(900px 600px at 100% -10%, rgba(31,111,104,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(180,83,42,.07), transparent 60%)'),
+        backdrop='radial-gradient(900px 600px at 100% -10%, rgba(37,117,253,.08), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(252,125,25,.08), transparent 60%)'),
 }
 
 CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="{c}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{t}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -133,6 +133,16 @@ h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.0
 .cta{{font-size:24px;font-weight:700;color:{B['accent_text']};background:{B['accent']};padding:16px 26px;border-radius:999px;max-width:640px}}
 .site{{font-size:24px;font-weight:600;color:{B['muted']};letter-spacing:.02em}}
 """
+    if B.get('fy_colours'):  # FutureYou: the FY logo's colours (cyan, blue, violet, coral, orange, gold) on text and content
+        G = 'linear-gradient(90deg,#00B4F5 0%,#2575FD 30%,#7537FE 55%,#FC5A3B 80%,#FCB002 100%)'
+        css += (".who .fyg{background:%s;-webkit-background-clip:text;background-clip:text;color:transparent}" % G
+                + ".kicker{background:%s;-webkit-background-clip:text;background-clip:text;color:transparent}" % G
+                + "h1:after,.stmt h2:after{content:'';display:block;width:150px;height:7px;border-radius:4px;margin-top:22px;background:%s}" % G
+                + ".cta{background:linear-gradient(90deg,#2575FD,#7537FE 55%,#FC5A3B)} .site{color:#7537FE}"
+                + ".row{border-left-width:6px}"
+                + "".join(".row:nth-child(%d){border-left-color:%s}.row:nth-child(%d) .num{background:%s}" % (i, c, i, c)
+                          for i, c in enumerate(['#00A6E8', '#2575FD', '#7537FE', '#FC5A3B', '#F08A00'], 1))
+                + ".col.r{border-color:#7537FE} .col.r .lab{color:#7537FE} .stmt .q{background:%s;-webkit-background-clip:text;background-clip:text;color:transparent}" % G)
     if B.get('fonts'):  # FutureYou: balanced headline line breaks
         css += "h1,.stmt h2{text-wrap:balance}"
     if spec.get('size') == 'story':  # tall canvas: centre the content and use larger type

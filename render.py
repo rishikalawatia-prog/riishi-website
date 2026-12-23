@@ -13,6 +13,8 @@ Spec fields:
             compare: {"left": {"label": "...", "points": [...]}, "right": {"label": "...", "points": [...]}}
             statement: list with one {"head": "big statement", "text": "supporting line"}
   cta:      closing line in the footer (optional), e.g. "Take the free Health Check"
+  size:     "portrait" (1080x1350, LinkedIn / Instagram / Facebook feed, default) |
+            "square" (1080x1080) | "story" (1080x1920, Instagram / Facebook / WhatsApp story)
 Everything (logos, fonts) is local, so it works without network access.
 """
 import base64, html, json, pathlib, sys
@@ -20,8 +22,19 @@ import base64, html, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 
 
-def data_uri(name, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode((HERE / 'logos' / name).read_bytes()).decode())
+def data_uri(name, mime, folder='logos'):
+    return 'data:%s;base64,%s' % (mime, base64.b64encode((HERE / folder / name).read_bytes()).decode())
+
+
+SIZES = {'portrait': (1080, 1350), 'square': (1080, 1080), 'story': (1080, 1920)}
+
+
+def brand_fonts():
+    """FutureYou brand kit fonts (Fraunces headings, Inter text), embedded so renders match the kit anywhere."""
+    css = "@font-face{font-family:'Fraunces';font-weight:400 800;src:url(%s) format('woff2')}" % data_uri('Fraunces-SemiBold.woff2', 'font/woff2', 'fonts')
+    for w, n in ((400, 'Regular'), (600, 'SemiBold'), (700, 'Bold'), (800, 'ExtraBold')):
+        css += "@font-face{font-family:'Inter';font-weight:%d;src:url(%s) format('opentype')}" % (w, data_uri('Inter-%s.otf' % n, 'font/otf', 'fonts'))
+    return css
 
 
 BRANDS = {
@@ -43,12 +56,13 @@ BRANDS = {
         header='<img class="mark" src="{m}"><div class="who"><b style="letter-spacing:.14em;font-family:Inter,sans-serif;font-weight:600">AAFINA</b><span style="letter-spacing:.2em">Technologies</span></div>',
         logo=('aafina-mark.svg', 'image/svg+xml'), site='aafinatech.com',
         backdrop='radial-gradient(900px 600px at 95% -10%, rgba(232,121,43,.18), transparent 60%)'),
-    'futureyou': dict(
-        bg='#FAF6F0', panel='#FFFFFF', line='#E7DFD3', text='#1F2A2A', muted='#55615F',
-        accent='#1F6F68', accent_text='#FFFFFF', num_bg='#1F6F68', num_text='#FFFFFF', head_font='Gelasio',
-        header='<img class="mark" style="border-radius:22%;box-shadow:0 6px 18px rgba(0,0,0,.18)" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Gelasio,serif;font-size:36px">Future <span style="display:inline;color:#1F6F68;font-size:36px;letter-spacing:0;text-transform:none;margin:0">You</span></b><span style="color:#55615F;font-size:16px;letter-spacing:.16em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
-        logo=('futureyou.svg', 'image/svg+xml'), site='futureyou.global',
-        backdrop='radial-gradient(900px 600px at 100% -10%, rgba(31,111,104,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(234,88,12,.07), transparent 60%)'),
+    'futureyou': dict(  # FutureYou Brand Kit v1.0: teal leads, clay used sparingly, warm cream
+        bg='#FAF6F0', panel='#FFFDF9', line='#E8DDCC', text='#1F2A2A', muted='#4A5552',
+        accent='#1F6F68', accent_text='#FAF6F0', num_bg='#B4532A', num_text='#FAF6F0', head_font='Fraunces',
+        head_weight=600, accent2='#B4532A', fonts=True,
+        header='<img class="mark" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;letter-spacing:-.03em">Future<span style="display:inline;color:#1F6F68;font-size:40px;letter-spacing:-.03em;text-transform:none;margin:0">You</span></b><span style="color:#1F6F68;font-size:15px;font-weight:800;letter-spacing:.14em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
+        logo=('futureyou-mark.png', 'image/png'), site='futureyou.global',
+        backdrop='radial-gradient(900px 600px at 100% -10%, rgba(31,111,104,.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(180,83,42,.07), transparent 60%)'),
 }
 
 CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="{c}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{t}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -81,13 +95,15 @@ def body(spec, B):
 
 def build(spec):
     B = BRANDS[spec.get('brand', 'riishi')]
+    W, H = SIZES[spec.get('size', 'portrait')]
+    hw = B.get('head_weight', 800)
     m = data_uri(*B['logo'])
     head = B['header'].format(m=m)
     light = spec.get('brand') == 'dbbs'
-    css = f"""
+    css = (brand_fonts() if B.get('fonts') else '') + f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1350px;background:{B['bg']};color:{B['text']};font-family:Inter,'DejaVu Sans',sans-serif;overflow:hidden}}
-.page{{position:relative;width:1080px;height:1350px;display:flex;flex-direction:column;background:{B['backdrop']}}}
+body{{width:{W}px;height:{H}px;background:{B['bg']};color:{B['text']};font-family:Inter,'DejaVu Sans',sans-serif;overflow:hidden}}
+.page{{position:relative;width:{W}px;height:{H}px;display:flex;flex-direction:column;background:{B['backdrop']}}}
 .top{{display:flex;align-items:center;gap:22px;padding:{'46px 72px' if light else '64px 72px 0'};{('background:' + B['band']) if light else ''}}}
 .mark{{width:84px;height:84px}} .wordmark{{height:58px}}
 .who b{{display:block;font-family:{B['head_font']},Inter,sans-serif;font-size:32px;font-weight:700;color:#fff}}
@@ -95,13 +111,13 @@ body{{width:1080px;height:1350px;background:{B['bg']};color:{B['text']};font-fam
 .who.light span{{color:#fff;letter-spacing:.22em;font-size:17px}}
 .main{{flex:1;padding:{'56px' if light else '64px'} 72px 0;display:flex;flex-direction:column}}
 .kicker{{display:inline-block;align-self:flex-start;font-size:20px;font-weight:700;letter-spacing:.14em;color:{B['accent']};text-transform:uppercase;margin-bottom:22px}}
-h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.08;font-weight:800;letter-spacing:-.01em}}
+h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.08;font-weight:{hw};letter-spacing:-.01em}}
 .sub{{font-size:28px;line-height:1.4;color:{B['muted']};margin-top:22px}}
 .list{{margin-top:48px;display:flex;flex-direction:column;gap:22px}}
 .row{{display:flex;gap:26px;align-items:flex-start;padding:24px 28px;border-radius:20px;background:{B['panel']};border:1px solid {B['line']};{'box-shadow:0 2px 10px rgba(31,42,42,.05)' if spec.get('brand')=='futureyou' else ''}}}
 .num{{flex:none;width:58px;height:58px;border-radius:50%;background:{B['num_bg']};color:{B['num_text']};font:800 28px {B['head_font']},Inter,sans-serif;display:flex;align-items:center;justify-content:center}}
 .chk{{flex:none;padding-top:6px}}
-.row h3{{font-family:{B['head_font']},Inter,sans-serif;font-size:31px;font-weight:700;line-height:1.2}}
+.row h3{{font-family:{B['head_font']},Inter,sans-serif;font-size:31px;font-weight:{min(hw, 700)};line-height:1.2}}
 .row p{{font-size:24px;line-height:1.45;color:{B['muted']};margin-top:6px}}
 .cmp{{margin:auto 0;padding:40px 0;display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:stretch}}
 .col{{border-radius:22px;padding:34px 30px;border:1px solid {B['line']};background:{B['panel']}}}
@@ -109,14 +125,20 @@ h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.0
 .lab{{font:800 26px {B['head_font']},Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;color:{B['muted']}}}
 .col.r .lab{{color:{B['accent']}}}
 .col p{{font-size:25px;line-height:1.4;padding:14px 0;border-top:1px solid {B['line']}}}
-.arrow{{display:flex;align-items:center;justify-content:center;font-size:46px;color:{B['accent']};font-weight:800}}
-.stmt{{margin:auto 0;padding:30px 0}} .stmt .q{{font:800 160px/0.8 Georgia,serif;color:{B['accent']}}}
-.stmt h2{{font-family:{B['head_font']},Inter,sans-serif;font-size:58px;line-height:1.18;font-weight:800;margin-top:10px}}
+.arrow{{display:flex;align-items:center;justify-content:center;font-size:46px;color:{B.get('accent2', B['accent'])};font-weight:800}}
+.stmt{{margin:auto 0;padding:30px 0}} .stmt .q{{font:800 160px/0.8 Georgia,serif;color:{B.get('accent2', B['accent'])}}}
+.stmt h2{{font-family:{B['head_font']},Inter,sans-serif;font-size:58px;line-height:1.18;font-weight:{hw};margin-top:10px}}
 .stmt p{{font-size:30px;line-height:1.45;color:{B['muted']};margin-top:30px}}
 .foot{{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 72px 52px}}
 .cta{{font-size:24px;font-weight:700;color:{B['accent_text']};background:{B['accent']};padding:16px 26px;border-radius:999px;max-width:640px}}
 .site{{font-size:24px;font-weight:600;color:{B['muted']};letter-spacing:.02em}}
 """
+    if B.get('fonts'):  # FutureYou: balanced headline line breaks
+        css += "h1,.stmt h2{text-wrap:balance}"
+    if spec.get('size') == 'story':  # tall canvas: centre the content and use larger type
+        css += (".main{justify-content:center;padding-bottom:40px} h1{font-size:78px} .sub{font-size:32px}"
+                ".row h3{font-size:36px} .row p{font-size:28px} .list{gap:26px} .row{padding:30px 32px}"
+                ".col p{font-size:29px} .stmt h2{font-size:68px} .stmt p{font-size:34px} .num{width:66px;height:66px;font-size:32px}")
     kicker = '<div class="kicker">%s</div>' % e(spec['kicker']) if spec.get('kicker') else ''
     sub = '<p class="sub">%s</p>' % e(spec['subtitle']) if spec.get('subtitle') else ''
     cta = '<div class="cta">%s</div>' % e(spec['cta']) if spec.get('cta') else '<div></div>'
@@ -134,12 +156,13 @@ def render(spec, out):
         if pathlib.Path('/usr/bin/google-chrome').exists():
             kw['executable_path'] = '/usr/bin/google-chrome'
         b = p.chromium.launch(**kw)
-        pg = b.new_page(viewport={'width': 1080, 'height': 1350})
+        W, H = SIZES[spec.get('size', 'portrait')]
+        pg = b.new_page(viewport={'width': W, 'height': H})
         pg.set_content(page_html, wait_until='load')
         pg.wait_for_timeout(300)
         # Shrink text if anything overflows the canvas.
         for _ in range(6):
-            over = pg.evaluate("() => { const m=document.querySelector('.main'), f=document.querySelector('.foot'); return m.scrollHeight > m.clientHeight + 2 || f.getBoundingClientRect().bottom > 1350; }")
+            over = pg.evaluate("() => { const m=document.querySelector('.main'), f=document.querySelector('.foot'); return m.scrollHeight > m.clientHeight + 2 || f.getBoundingClientRect().bottom > window.innerHeight; }")
             if not over:
                 break
             pg.evaluate("() => { document.querySelectorAll('h1,.sub,.row h3,.row p,.col p,.stmt h2,.stmt p').forEach(el => { const s=parseFloat(getComputedStyle(el).fontSize); el.style.fontSize=(s*0.92)+'px'; }); document.querySelectorAll('.list').forEach(l => l.style.gap='14px'); document.querySelectorAll('.row').forEach(r => r.style.padding='18px 24px'); }")

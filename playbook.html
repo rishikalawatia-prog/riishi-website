@@ -114,6 +114,10 @@ function $(x){return document.getElementById(x)}
 if(id!=='f0'){$('i-tag').textContent=it.tag;$('i-title').textContent=it.t;$('i-lead').textContent=it.lead;$('i-facts').style.display='none';
 $('i-toc').innerHTML='<h2>Also free: The Operations Control Playbook</h2><p style="margin:0;color:#DDE4F0;font-size:15px">Twelve pages on finding leaks in purchasing, stock, fulfilment and cash, with a 30-day plan. <a style="color:#7CD65C" href="playbook.html">Get the playbook &rarr;</a></p>';
 $('i-img').src=it.img;$('i-img').style.width='150px';document.title='Free: '+it.t+' – Riishi Kalawatia';}
+if(id==='f6'){var bx=document.querySelectorAll('[data-free]')[0];var g=bx?bx.closest('div').parentNode:null;if(g){var c=g.children;
+c[0].innerHTML='<b>Control the whole order</b><span>The First Export Order Control Kit: supplier comparison, EXW/FOB/CIF prices, payment risk check, document tracker and profit dashboard.</span><br><a href="toolkit.html#grid">See the export tools &rarr;</a>';
+c[1].innerHTML='<b>More free tools</b><span>Operations Control Playbook, health check, Friday close checklist, purchasing red flags and a 3PL scorecard.</span><br><a href="toolkit.html#grid">Browse free tools &rarr;</a>';
+c[2].innerHTML='<b>Sourcing from India?</b><span>Aafina Global sources and exports products from India for importers in the UAE and the Gulf.</span><br><a href="https://aafinaglobal.com/?utm_source=riishikalawatia&amp;utm_medium=referral">Visit Aafina Global &rarr;</a>';}}
 $('i-card').textContent=it.card;$('i-fmt').textContent=it.fmt;$('d-item').value=it.t;
 var f=$('dl-form');
 f.addEventListener('submit',function(e){e.preventDefault();var n=$('d-note');n.textContent='';

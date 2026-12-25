@@ -3,6 +3,9 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.riishikalawatia\.com$ [NC]
 RewriteRule ^(.*)$ https://riishikalawatia.com/$1 [R=301,L]
+# Short links used in PDFs and posts
+RewriteRule ^toolkit/?$ /toolkit.html [R=301,L]
+RewriteRule ^export-check/?$ /playbook.html?item=f6 [R=301,L]
 </IfModule>
 
 # Custom not-found page

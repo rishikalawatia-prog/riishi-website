@@ -6,6 +6,8 @@
   var SEND_ENDPOINT = 'https://formspree.io/f/mgakbyyb'; // Formspree endpoint goes here once available
   var AI_ENDPOINT = 'https://riishi-assistant.riishi14-kalawatia.workers.dev'; // Cloudflare Worker URL (e.g. https://riishi-assistant.<name>.workers.dev). Empty = quick answers only.
   var AI_LIMIT = 8;     // questions per visit
+  // Up-to-date site facts, sent with each AI question so answers stay current.
+  var SITE_NOTES = { q: 'What should I know about the latest on Riishi\'s website?', a: 'Facts: Riishi Kalawatia is an operations and strategy consultant; his strength is operations control, finding problems and building cost-effective systems. He is not an export expert. DBBS Group: Founder & CEO since January 2022 (India and Jamaica). Aafina Technologies and Consulting Services: Director; its verticals include Aafina Global (aafinaglobal.com), which sources and exports products from India for importers in the UAE and the Gulf. The Operator\'s Toolkit (riishikalawatia.com/toolkit.html), sold by Aafina, has Excel control systems, SOP packs, playbooks, AI prompts and free tools. New export tools: free Export Readiness Check (playbook.html?item=f6); First Export Order Control Kit US$35 / Rs 1,999; Export Document Pack US$19 / Rs 999; Export Starter Bundle US$45 / Rs 2,499. Paid tools: choose Request to buy for a payment link. Export tools are general information, not legal, tax or customs advice; rules should be confirmed with a CHA, CA or bank. Never quote consulting fees; they are shared after a first call.' };
 
   var FAQ = [
     { q: 'What does Riishi do?', kw: 'what do does riishi who about work services help offer', a: 'Riishi turns operations into measurable growth. He has turned years of hands-on experience into expertise: identifying the real problem behind a business challenge and building the cost-effective solution it needs, across retail, food services, e-commerce, fulfillment, manufacturing and business services. He works on operations, supply chain, cash flow and business models, through <b>advisory</b>, <b>projects</b> and <b>fractional COO</b> roles.' },
@@ -18,7 +20,10 @@
     { q: 'What are the signature frameworks?', kw: 'framework frameworks method methodology approach control loop govern cash before cost', a: '<b>The Operations Control Loop</b>: standards, measures and corrective action for processes and controls.<br><b>Govern, Don’t Operate</b>: asset-light fulfillment, where the brand sets standards and partners run warehouses, couriers and returns.<br><b>Cash Before Cost</b>: business models designed to collect cash before costs are paid.' },
     { q: 'Is my information confidential?', kw: 'confidential confidentiality nda private privacy data secret client names', a: 'Yes. Client names are kept confidential on the website, and an NDA can be signed before detailed information is shared. Answers in this chat are sent only to Riishi, and only after you agree.' },
     { q: 'Can Riishi speak at our event?', kw: 'speak speaking speaker keynote talk event workshop panel podcast webinar college conference', a: 'Yes: keynotes, workshops and panels for founders, leadership teams, associations and colleges, in person or online. Topics include scaling operations, Cash Before Cost, asset-light fulfillment and human readiness in the AI era.' },
-    { q: 'DBBS, Aafina or Garage?', kw: 'dbbs aafina garage futureyou skilligen company companies venture ventures ledgerpro ledger accounting erp book', a: '<b>DBBS Group</b>: data processing, accounting, analytics and ERP/CRM services (India and Jamaica), including LedgerPro.<br><b>Aafina Technologies</b>: post-AI business models, FutureYou and Skilligen HDI, and publishing.<br><b>Garage</b>: the white-label commerce platform where Riishi leads fulfillment.' }
+    { q: 'DBBS, Aafina or Garage?', kw: 'dbbs aafina garage futureyou skilligen company companies venture ventures ledgerpro ledger accounting erp book global', a: '<b>DBBS Group</b> (since January 2022): data processing, accounting, analytics and ERP/CRM services in India and Jamaica, including LedgerPro.<br><b>Aafina Technologies</b>: post-AI business models, FutureYou and Skilligen HDI, publishing, and <b>Aafina Global</b> (export sourcing from India).<br><b>Garage</b>: the white-label commerce platform where Riishi leads fulfillment.' },
+    { q: 'What is The Operator\'s Toolkit?', kw: 'toolkit tool tools template templates excel dashboard sop playbook download buy product products shop store kit', a: 'Ready-to-use Excel control systems, SOP packs, playbooks and checklists, built from Riishi\'s operations work. Several tools are <b>free</b>. Paid tools show their price on the Toolkit page; choose <b>Request to buy</b> and you will get a payment link. The Toolkit is sold by Aafina Technologies and Consulting Services. <a href="toolkit.html">See the Toolkit</a>' },
+    { q: 'Help with a first export order?', kw: 'export exports exporter exporting first order iec lut ad code icegate hs code fob cif incoterms letter credit lc ecgc shipment readiness overseas buyer', a: 'For Indian makers and traders preparing a first export order, the Toolkit has a free <b>Export Readiness Check</b> (25 questions, with your next three actions), the <b>First Export Order Control Kit</b> (price, payment risk, documents and profit) and the <b>Export Document Pack</b> (invoice, packing list, LC and buyer checks). They are general information, not legal, tax or customs advice: confirm rules with your CHA, CA or bank. <a href="playbook.html?item=f6">Get the free check</a>' },
+    { q: 'Sourcing products from India?', kw: 'source sourcing import importer buy from india supplier suppliers uae gulf dubai middle east aafina global products catalogue', a: '<b>Aafina Global</b>, part of Aafina Technologies, sources and exports products from India for importers in the UAE and the Gulf. Send your requirement through <a href="https://aafinaglobal.com/?utm_source=riishikalawatia&amp;utm_medium=referral">aafinaglobal.com</a>, or choose <b>Prepare for a call</b> and pick "Exports & sourcing".' }
   ];
 
   var TOPICS = [
@@ -29,6 +34,7 @@
     { id: 'postai', label: 'Post-AI business model (Aafina)' },
     { id: 'dbbs', label: 'Accounting, data & ERP (DBBS)' },
     { id: 'hr', label: 'FutureYou & Skilligen HDI' },
+    { id: 'export', label: 'Exports & sourcing (Aafina Global)' },
     { id: 'speak', label: 'Speaking or partnership' }
   ];
 
@@ -68,6 +74,11 @@
       { k: 'You are', q: 'Which best describes you?', type: 'one', o: ['School / college', 'Training institute', 'Employer', 'Individual', 'Partner / distributor'] },
       { k: 'Interest', q: 'What are you interested in?', type: 'many', o: ['Human Readiness Assessment', 'Licensing / partnership', 'Decision governance (HDI)', 'Workshop or talk'] },
       { k: 'Group size', q: 'How many learners or people would this involve?', type: 'one', o: ['Under 50', '50–500', '500+', 'Just me'] }
+    ],
+    export: [
+      { k: 'You are', q: 'Which best describes you?', type: 'one', o: ['Importer sourcing from India', 'Indian maker or trader, first export', 'Already exporting', 'Other'] },
+      { k: 'Products', q: 'Which products are you looking at?', type: 'text', ph: 'e.g. cotton towels, kitchenware, spices' },
+      { k: 'Market and quantity', q: 'Which country, and roughly what quantity?', type: 'text', ph: 'e.g. UAE, one container a quarter' }
     ],
     speak: [
       { k: 'Request type', q: 'What would you like Riishi to do?', type: 'one', o: ['Keynote', 'Workshop', 'Panel / fireside chat', 'Podcast / webinar', 'Partnership'] },
@@ -225,7 +236,7 @@
         if (state.asked > AI_LIMIT) { localAnswer(v, 'You’ve reached the question limit for this visit.').then(function () { afterAnswer('ask'); }); return; }
         var typing = el('div', 'rc-msg rc-bot rc-typing', '<span></span><span></span><span></span>'); log.appendChild(typing); scroll();
         var ctl = window.AbortController ? new AbortController() : null; var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
-        fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: v, history: state.qa.slice(-4) }), signal: ctl ? ctl.signal : undefined })
+        fetch(AI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: v, history: [SITE_NOTES].concat(state.qa.slice(-4)) }), signal: ctl ? ctl.signal : undefined })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(function (d) {
             clearTimeout(tm); typing.remove();

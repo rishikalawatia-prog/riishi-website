@@ -4,7 +4,7 @@
 Usage: python3 render.py spec.json out.png
 
 Spec fields:
-  brand:    "riishi" | "dbbs" | "aafina" | "futureyou"
+  brand:    "riishi" | "dbbs" | "aafina" | "futureyou" | "skilligen"
   layout:   "steps" | "checklist" | "compare" | "statement"
   kicker:   short label above the title (optional), e.g. "OPERATIONS LESSON"
   title:    headline, max ~60 characters
@@ -63,6 +63,13 @@ BRANDS = {
         header='<img class="mark" src="{m}"><div class="who"><b style="color:#1F2A2A;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;letter-spacing:-.03em">Future<span class="fyg" style="display:inline;font-size:40px;letter-spacing:-.03em;text-transform:none;margin:0">You</span></b><span style="color:#2575FD;font-size:15px;font-weight:800;letter-spacing:.14em">Human Readiness Layer &bull; Skilligen&trade; HDI</span></div>',
         logo=('futureyou-mark.png', 'image/png'), site='futureyou.global',
         backdrop='radial-gradient(900px 600px at 100% -10%, rgba(37,117,253,.08), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(252,125,25,.08), transparent 60%)'),
+    'skilligen': dict(  # Skilligen HDI brand (skilligenhdi.com): slate dark #0B1120, gold #C5A059, logo mark magenta/blue/yellow
+        bg='#0B1120', panel='rgba(255,255,255,.035)', line='rgba(197,160,89,.22)', text='#FFFFFF', muted='#C1C6DB',
+        accent='#C5A059', accent_text='#0B1120', num_bg='#C5A059', num_text='#0B1120', head_font='Fraunces',
+        head_weight=600, fonts=True, sk_style=True,
+        header='<img class="mark" src="{m}"><div class="who"><b style="font-family:Inter,sans-serif;font-weight:800;font-size:34px;letter-spacing:.12em;color:#fff">SKILLIGEN<sup style="font-size:.45em;font-weight:700;letter-spacing:0;vertical-align:super">&trade;</sup> <span style="display:inline;font-size:34px;font-weight:400;letter-spacing:.08em;color:#C5A059;text-transform:none;margin:0">HDI</span></b><span style="font-size:15px;font-weight:600;letter-spacing:.22em;color:#C1C6DB">Intent &middot; Clarity &middot; Consistency &middot; Trust</span></div>',
+        logo=('skilligen-mark.svg', 'image/svg+xml'), site='skilligenhdi.com',
+        backdrop='radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0/26px 26px, radial-gradient(900px 650px at 100% -5%, rgba(96,86,240,.20), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(197,160,89,.10), transparent 60%)'),
 }
 
 CHECK = '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="{c}"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{t}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -143,6 +150,12 @@ h1{{font-family:{B['head_font']},Inter,sans-serif;font-size:66px;line-height:1.0
                 + "".join(".row:nth-child(%d){border-left-color:%s}.row:nth-child(%d) .num{background:%s}" % (i, c, i, c)
                           for i, c in enumerate(['#00A6E8', '#2575FD', '#7537FE', '#FC5A3B', '#F08A00'], 1))
                 + ".col.r{border-color:#7537FE} .col.r .lab{color:#7537FE} .stmt .q{background:%s;-webkit-background-clip:text;background-clip:text;color:transparent}" % G)
+    if B.get('sk_style'):  # Skilligen HDI: gold pill label, gold rule under the headline, logo colours on the side stripes
+        css += (".kicker{border:1px solid rgba(197,160,89,.55);background:rgba(197,160,89,.08);padding:10px 18px;border-radius:10px;font-size:18px;letter-spacing:.16em}"
+                "h1:after,.stmt h2:after{content:'';display:block;width:120px;height:5px;border-radius:3px;margin-top:24px;background:#C5A059}"
+                ".row{border-left-width:5px}"
+                + "".join(".row:nth-child(%d){border-left-color:%s}" % (i, c) for i, c in enumerate(['#EC008C', '#00AEEF', '#FDB913', '#EC008C', '#00AEEF', '#FDB913'], 1))
+                + ".site{color:#C5A059;font-weight:700} .col.r{border-color:#C5A059} .stmt .q{color:#C5A059} .mark{width:92px;height:92px}")
     if B.get('fonts'):  # FutureYou: balanced headline line breaks
         css += "h1,.stmt h2{text-wrap:balance}"
     if spec.get('size') == 'story':  # tall canvas: centre the content and use larger type

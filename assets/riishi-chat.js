@@ -3,7 +3,8 @@
   'use strict';
 
   var BOOKING_URL = 'https://calendly.com/riishi14-kalawatia/30min';
-  var SEND_ENDPOINT = 'https://formspree.io/f/mgakbyyb'; // Formspree endpoint goes here once available
+  var W3F_KEY = '167ec09e-cd87-49ad-bbb3-5afde9d04eed'; // Web3Forms (main)
+  var SEND_ENDPOINT = 'https://formspree.io/f/mgakbyyb'; // Formspree (backup)
   var AI_ENDPOINT = 'https://riishi-assistant.riishi14-kalawatia.workers.dev'; // Cloudflare Worker URL (e.g. https://riishi-assistant.<name>.workers.dev). Empty = quick answers only.
   var AI_LIMIT = 8;     // questions per visit
   // Up-to-date site facts, sent with each AI question so answers stay current.
@@ -435,7 +436,10 @@
     var send = function (subject, message) {
       if (!SEND_ENDPOINT) return;
       var d = new FormData(); d.append('email', state.profile.email); d.append('name', state.profile.name); d.append('_subject', subject); d.append('message', message);
-      fetch(SEND_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: d, keepalive: true }).catch(function () {});
+      var w = new FormData(); w.append('access_key', W3F_KEY); w.append('email', state.profile.email); w.append('name', state.profile.name); w.append('subject', subject); w.append('from_name', 'riishikalawatia.com'); w.append('message', message);
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: w, keepalive: true })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
+        .catch(function () { fetch(SEND_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: d, keepalive: true }).catch(function () {}); });
     };
     send('Pre-call brief: ' + state.profile.name + ' – ' + state.topic.label, text + '\n\n' + callPlan());
     if (AI_ENDPOINT) {

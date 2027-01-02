@@ -1444,8 +1444,9 @@ initSliders();
     var hp=document.getElementById('f-hp'); if(hp&&hp.value) return;
     var btn=f.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Sending\u2026';
     var d=new FormData(f);
-    d.append('_subject','Website enquiry: '+document.getElementById('f-topic').value+' \u2013 '+document.getElementById('f-name').value.trim());
-    fetch('https://formspree.io/f/mgakbyyb',{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){
+    var sj='Website enquiry: '+document.getElementById('f-topic').value+' \u2013 '+document.getElementById('f-name').value.trim();d.append('_subject',sj);
+    var w=new FormData(f);w.delete('_gotcha');w.append('access_key','167ec09e-cd87-49ad-bbb3-5afde9d04eed');w.append('subject',sj);w.append('from_name','riishikalawatia.com');
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:w,headers:{'Accept':'application/json'}}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0;return r;});}).catch(function(){return fetch('https://formspree.io/f/mgakbyyb',{method:'POST',body:d,headers:{'Accept':'application/json'}});}).then(function(r){
       if(!r.ok) throw new Error('send');
       f.reset(); btn.textContent='Sent'; if(window.gtag) gtag('event','generate_lead',{method:'enquiry_form'}); note.textContent='Thank you. Your message has reached Riishi, who will reply within one working day.';
     }).catch(function(){
@@ -1474,6 +1475,6 @@ initSliders();
 <script>document.querySelectorAll('.cf-toggle button').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode;t.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');document.querySelector('.cf-board').setAttribute('data-era',b.dataset.era)})});</script>
 <script>(function(){var q=new URLSearchParams(location.search),bq=q.get('buy');if(!bq)return;var s=document.getElementById('f-topic'),m=document.getElementById('f-msg');if(s){for(var i=0;i<s.options.length;i++){if(s.options[i].text==="Operator's Toolkit purchase"){s.selectedIndex=i;break;}}}if(m&&!m.value){m.value=bq==='company'?'We would like to buy for our company (team or consultant licence, or a GST invoice). Products: ':'I would like to buy: '+bq+(q.get('cur')?' (pay in '+q.get('cur')+')':'')+'. Please send me the payment link.';}})();</script>
 <script>document.querySelectorAll('a[data-topic]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-topic');if(!s)return;for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.getAttribute('data-topic')){s.selectedIndex=i;break;}}});});</script>
-<script src="assets/riishi-chat.js?v=5" defer></script>
+<script src="assets/riishi-chat.js?v=6" defer></script>
 </body>
 </html>

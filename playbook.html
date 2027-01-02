@@ -123,8 +123,8 @@ var f=$('dl-form');
 f.addEventListener('submit',function(e){e.preventDefault();var n=$('d-note');n.textContent='';
 var em=$('d-email').value.trim();if(!$('d-name').value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){n.textContent='Please add your name and a valid email.';return;}
 if($('f-hp').value)return;var b=f.querySelector('button');b.disabled=true;b.textContent='One moment\u2026';
-var d=new FormData(f);d.append('_subject','Free download: '+it.t+' \u2013 '+$('d-name').value.trim());
-fetch('https://formspree.io/f/mgakbyyb',{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;show();}).catch(function(){show();});
+var d=new FormData(f);var sj='Free download: '+it.t+' \u2013 '+$('d-name').value.trim();d.append('_subject',sj);var w=new FormData(f);w.delete('_gotcha');w.append('access_key','167ec09e-cd87-49ad-bbb3-5afde9d04eed');w.append('subject',sj);w.append('from_name','riishikalawatia.com');
+fetch('https://api.web3forms.com/submit',{method:'POST',body:w,headers:{'Accept':'application/json'}}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0;return r;});}).catch(function(){return fetch('https://formspree.io/f/mgakbyyb',{method:'POST',body:d,headers:{'Accept':'application/json'}});}).then(function(r){if(!r.ok)throw 0;show();}).catch(function(){show();});
 });
 function show(){f.style.display='none';$('dl-done').style.display='block';
 $('dl-files').innerHTML=it.files.map(function(x){return '<a class="btn-dl" href="assets/free/'+x[0]+'" download>'+x[1]+'</a>'}).join('');
